@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>YouTube Shorts Queue · Sheva Studio</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Lexend:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  --violet:#6020d0; --violet-2:#7c3aed; --teal:#0891b2; --teal-2:#06b6d4;
+  --ink:#15151c; --muted:#55555f; --line:#e7e5ee; --bg:#fcfcfe; --card:#fff; --soft:#f5f3fa;
+  --grad-full:linear-gradient(100deg,#6020d0 0%,#7c3aed 45%,#0891b2 100%);
+  --display:"Syne","Lexend",sans-serif; --body:"Lexend",system-ui,sans-serif; --mono:"Space Mono",monospace;
+  --hex:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body)}
+.shell{max-width:960px;margin:0 auto;padding:0 clamp(20px,5vw,64px) 96px}
+.top{padding:36px 0 8px}
+.eyebrow{display:flex;align-items:center;gap:10px;font:700 11.5px/1.65 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--violet)}
+.eyebrow i{width:26px;height:3px;border-radius:3px;background:var(--grad-full)}
+h1{font:800 clamp(30px,6vw,48px)/1.1 var(--display);letter-spacing:-.01em;margin:12px 0 14px}
+h1 .accent{background:var(--grad-full);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-weight:300;font-size:clamp(16px,2.4vw,18px);color:var(--muted);margin:0;max-width:60ch}
+.lede b{font-weight:500;color:var(--ink)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:26px 0 0;padding:0;list-style:none}
+.how li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-size:14.5px;font-weight:300;color:var(--muted)}
+.how b{display:block;font:800 19px/1.25 var(--display);color:var(--ink);margin-bottom:6px;letter-spacing:-.01em}
+.facts{margin:18px 0 0;font:400 12.5px/1.65 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.jump{position:sticky;top:0;z-index:5;background:rgba(252,252,254,.92);backdrop-filter:blur(8px);margin:28px 0 8px;padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto}
+.jump a{flex:none;text-decoration:none;color:var(--muted);font-weight:500;font-size:13.5px;padding:7px 14px;border-radius:999px}
+.jump a:hover{background:#f0eff5;color:var(--ink)}
+.jump a.today{background:var(--grad-full);color:#fff}
+.jump a:focus-visible,.btn:focus-visible,.copy:focus-visible,.slides a:focus-visible,.photo>a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.day{padding-top:36px;scroll-margin-top:60px}
+.day h2{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:700 28px/1.3 var(--display);letter-spacing:-.01em}
+.hex{width:22px;height:25px;background:var(--grad-full);clip-path:var(--hex);flex:none}
+.day.past{opacity:.6}
+.post{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 24px 26px;margin-bottom:18px}
+.post.notready{background:var(--soft)}
+.post header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 16px;align-items:flex-start;margin-bottom:12px}
+.when b{display:block;font:700 15px/1.4 var(--mono);letter-spacing:.06em}
+.when span{font:400 12px/1.5 var(--mono);color:var(--muted);letter-spacing:.04em}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:700 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#fff}
+.tag.ok{color:var(--violet);border-color:rgba(96,32,208,.35)}
+.tag.ai{color:var(--ink);background:#f3eefd;border-color:rgba(96,32,208,.25)}
+h3{font:700 19px/1.25 var(--display);letter-spacing:-.01em;margin:0 0 14px}
+.assets{margin:0 0 18px}
+.photo{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-start}
+.photo>a img{display:block;width:180px;height:auto;border-radius:12px;border:1px solid var(--line)}
+.dl{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.btn{display:inline-flex;flex-direction:column;text-decoration:none;font-weight:500;font-size:15px;line-height:1.35;padding:11px 20px;border-radius:999px;color:#fff;background:var(--grad-full);box-shadow:0 6px 22px rgba(96,32,208,.28)}
+.btn span{font:400 11px/1.4 var(--mono);opacity:.9;letter-spacing:.04em}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--teal)}
+.slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.slides a{text-decoration:none;color:var(--muted);font:700 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;display:flex;flex-direction:column;gap:6px}
+.slides img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.small{font-size:13px;font-weight:300;color:var(--muted);margin:10px 0 0}
+.pending{margin:0 0 18px;font-weight:500;font-size:15px}
+.pending span{display:block;font:400 12px/1.5 var(--mono);color:var(--muted);letter-spacing:.04em;margin-top:2px}
+.cap{background:var(--soft);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.post.notready .cap{background:#fff}
+.lab{font:700 11.5px/1.65 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--violet)}
+.captext{white-space:pre-line;margin:4px 0 12px;font-size:16px;user-select:all}
+.copy{font:500 14px/1 var(--body);padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:40px}
+.copy:hover{border-color:var(--teal)}
+.copy.done{background:var(--ink);color:#fff;border-color:var(--ink)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font:400 12.5px/1.65 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s ease,box-shadow .15s ease}.btn:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="top">
+  <div class="eyebrow"><i></i>Sheva Studio · YouTube</div>
+  <h1>YouTube Shorts <span class="accent">Queue</span></h1>
+  <p class="lede">Every Short still to upload, in posting order, with <b>the video, the cover, and the YouTube copy only.</b> Times are Pacific. The full plan for all platforms is on the <a href="posting-schedule.html">posting schedule</a>.</p>
+  <ol class="how">
+    <li><b>1 · Save the video</b>Tap the video button, then upload it in YouTube Studio.</li>
+    <li><b>2 · Paste the copy</b>Copy title, description and tags into Studio. Set the schedule time shown on the card.</li>
+    <li><b>3 · Finish the settings</b>Follow the note on each card: AI label, playlist, thumbnail. Pin the comment once it's live.</li>
+  </ol>
+  <p class="facts">19 uploads · Sat Dec 5 to Wed Dec 16</p>
+</div>
+<nav class="jump" id="jump" aria-label="Jump to a date"><a href="#y2026-12-05">Dec 5</a><a href="#y2026-12-06">Dec 6</a><a href="#y2026-12-07">Dec 7</a><a href="#y2026-12-08">Dec 8</a><a href="#y2026-12-09">Dec 9</a><a href="#y2026-12-10">Dec 10</a><a href="#y2026-12-11">Dec 11</a><a href="#y2026-12-16">Dec 16</a></nav>
+<section class="day" id="y2026-12-05" data-date="2026-12-05"><h2><span class="hex"></span>Sat Dec 5</h2><article class="post" id="y2026-12-05-1400">
+<header><div class="when"><b>5:00 PM PT</b><span>ADHD POV series · Day 14 · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag ai">AI-generated · turn on the AI label</span></div></header>
+<h3>POV: ADHD and the junk drawer</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/pov-14-junk-drawer.mp4" download><img src="assets/posting-kit/thumbs/pov-14-junk-drawer-cover.jpg" alt="POV: ADHD and the junk drawer, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/pov-14-junk-drawer.mp4" download>Reel · 9:16 video<span>pov-14-junk-drawer.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/pov-14-junk-drawer-cover.jpg" download>Cover · 9:16<span>pov-14-junk-drawer-cover.jpg</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Upload in YouTube Studio and schedule for Sat Dec 5, 5:00 PM PT. Altered or synthetic content: Yes. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it. Skip this if it&#x27;s already on YouTube.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">POV: ADHD and the junk drawer #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="POV: ADHD and the junk drawer #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">Looking for one pen in a drawer full of pens. Still looking… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #JunkDrawer #POV #ShevaStudio</p><button type="button" class="copy" data-copy="Looking for one pen in a drawer full of pens. Still looking… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #JunkDrawer #POV #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, junk drawer, junk drawer ASMR, pens, neurodivergent, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, junk drawer, junk drawer ASMR, pens, neurodivergent, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">What&#x27;s hiding in your junk drawer? I read every reply.</p><button type="button" class="copy" data-copy="What&#x27;s hiding in your junk drawer? I read every reply.">Copy pinned comment</button></div>
+</article></section>
+<section class="day" id="y2026-12-06" data-date="2026-12-06"><h2><span class="hex"></span>Sun Dec 6</h2><article class="post" id="y2026-12-06-1400">
+<header><div class="when"><b>7:00 AM PT</b><span>ADHD POV series · Day 15 · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag ai">AI-generated · turn on the AI label</span></div></header>
+<h3>POV: ADHD and the half-finished coffees</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/pov-15-half-finished-coffees.mp4" download><img src="assets/posting-kit/thumbs/pov-15-half-finished-coffees-cover.jpg" alt="POV: ADHD and the half-finished coffees, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/pov-15-half-finished-coffees.mp4" download>Reel · 9:16 video<span>pov-15-half-finished-coffees.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/pov-15-half-finished-coffees-cover.jpg" download>Cover · 9:16<span>pov-15-half-finished-coffees-cover.jpg</span></a><a class="btn ghost" href="assets/posting-kit/reels/pov-15-half-finished-coffees-tiktok.mp4" download>TikTok · 9:16 video<span>pov-15-half-finished-coffees-tiktok.mp4</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Upload in YouTube Studio and schedule for Sun Dec 6, 7:00 AM PT. Altered or synthetic content: Yes. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it. Skip this if it&#x27;s already on YouTube.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">POV: ADHD and the half-finished coffees #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="POV: ADHD and the half-finished coffees #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">Making a fresh coffee next to two I forgot. This one I&#x27;ll finish… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #Coffee #POV #ShevaStudio</p><button type="button" class="copy" data-copy="Making a fresh coffee next to two I forgot. This one I&#x27;ll finish… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #Coffee #POV #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, coffee, cold coffee, coffee ASMR, neurodivergent, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, coffee, cold coffee, coffee ASMR, neurodivergent, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">How many mugs are on your counter right now? I read every reply.</p><button type="button" class="copy" data-copy="How many mugs are on your counter right now? I read every reply.">Copy pinned comment</button></div>
+</article><article class="post" id="y2026-12-06-0900">
+<header><div class="when"><b>9:00 AM PT</b><span>ADHD tip · Bonus · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag plain">Real footage · no AI label</span></div></header>
+<h3>ADHD tip: walk to think</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/latte-walk.mp4" download><img src="assets/posting-kit/thumbs/latte-walk-cover.jpg" alt="ADHD tip: walk to think, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/latte-walk.mp4" download>Reel · 9:16 video<span>latte-walk.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/latte-walk-cover.jpg" download>Cover · 9:16<span>latte-walk-cover.jpg</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Upload in YouTube Studio and schedule for Sun Dec 6, 9:00 AM PT. Altered or synthetic content: No. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">ADHD Tip: Walk to Think #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="ADHD Tip: Walk to Think #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">42 tabs open? Grab the coffee. Walk until one closes.
+
+Real footage from my afternoon walk.
+
+#ADHD #ADHDTips #WalkToThink #ASMR #ShevaStudio</p><button type="button" class="copy" data-copy="42 tabs open? Grab the coffee. Walk until one closes.
+
+Real footage from my afternoon walk.
+
+#ADHD #ADHDTips #WalkToThink #ASMR #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ADHD tips, ADHD, walk to think, walking ASMR, coffee walk, iced latte, ASMR, focus tips, neurodivergent, Sheva Studio</p><button type="button" class="copy" data-copy="ADHD tips, ADHD, walk to think, walking ASMR, coffee walk, iced latte, ASMR, focus tips, neurodivergent, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">Do you think better on the move? I read every reply.</p><button type="button" class="copy" data-copy="Do you think better on the move? I read every reply.">Copy pinned comment</button></div>
+</article><article class="post" id="y2026-11-29-1400">
+<header><div class="when"><b>12:00 PM PT</b><span>ADHD POV series · Day 8 · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag ai">AI-generated · turn on the AI label</span></div></header>
+<h3>POV: ADHD and unlocking your phone</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/pov-08-unlocking-phone.mp4" download><img src="assets/posting-kit/thumbs/pov-08-unlocking-phone-cover.jpg" alt="POV: ADHD and unlocking your phone, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/pov-08-unlocking-phone.mp4" download>Reel · 9:16 video<span>pov-08-unlocking-phone.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/pov-08-unlocking-phone-cover.jpg" download>Cover · 9:16<span>pov-08-unlocking-phone-cover.jpg</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Missed its first slot, so schedule it for Sun Dec 6, 12:00 PM PT. Altered or synthetic content: Yes. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it. Skip this if it&#x27;s already on YouTube.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">POV: ADHD and Unlocking Your Phone #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="POV: ADHD and Unlocking Your Phone #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">And forgetting why before it&#x27;s unlocked. Rebooting… 42 tabs loading.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #ADHDHumor #POV #ShevaStudio</p><button type="button" class="copy" data-copy="And forgetting why before it&#x27;s unlocked. Rebooting… 42 tabs loading.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #ADHDHumor #POV #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, ADHD humor, phone ASMR, forgetful, neurodivergent, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, ADHD humor, phone ASMR, forgetful, neurodivergent, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">What were you about to do on your phone just now? I read every reply.</p><button type="button" class="copy" data-copy="What were you about to do on your phone just now? I read every reply.">Copy pinned comment</button></div>
+</article><article class="post" id="y2026-12-05-1000">
+<header><div class="when"><b>5:00 PM PT</b><span>YouTube only · Long video · 4:27</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">YouTube long video · 16:9</span><span class="tag plain">Real footage · no AI label</span></div></header>
+<h3>Alaska ASMR: glacier ice and fjord mist</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/alaska-asmr-long.mp4" download><img src="assets/posting-kit/thumbs/alaska-asmr-long-thumbnail.jpg" alt="Alaska ASMR thumbnail: You can hear the ice" loading="lazy" width="320" height="180"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/alaska-asmr-long.mp4" download>Video · 16:9<span>alaska-asmr-long.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/alaska-asmr-long-thumbnail.jpg" download>Thumbnail · 16:9<span>alaska-asmr-long-thumbnail.jpg</span></a></div></div>
+<p class="small">Upload in YouTube Studio and schedule for Sun Dec 6, 5:00 PM PT. Upload the thumbnail. Altered or synthetic content: No. Made for kids: No. Add it to the Real Sound ASMR playlist. Once it&#x27;s live, set it as the Related video on every Short from Dec 6 to Dec 16, so Shorts viewers tap through to it.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">Alaska ASMR: Glacier Ice and Fjord Mist (Natural Sound, No Music)</p><button type="button" class="copy" data-copy="Alaska ASMR: Glacier Ice and Fjord Mist (Natural Sound, No Music)">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">You can hear the fog roll in and the ice shift. Quiet water, mist and a glacier face from our Alaska trip, natural sound only.
+
+Fjord or glacier? Tell me below.
+
+#ASMR #NatureSounds #Alaska #GlacierASMR #ShevaStudio</p><button type="button" class="copy" data-copy="You can hear the fog roll in and the ice shift. Quiet water, mist and a glacier face from our Alaska trip, natural sound only.
+
+Fjord or glacier? Tell me below.
+
+#ASMR #NatureSounds #Alaska #GlacierASMR #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, nature sounds, Alaska ASMR, glacier ASMR, glacier sounds, ice sounds, fjord, ocean sounds, relaxing sounds, natural sound, no music, sleep sounds, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, nature sounds, Alaska ASMR, glacier ASMR, glacier sounds, ice sounds, fjord, ocean sounds, relaxing sounds, natural sound, no music, sleep sounds, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">You pick: fjord mist or glacier ice? I read every reply.</p><button type="button" class="copy" data-copy="You pick: fjord mist or glacier ice? I read every reply.">Copy pinned comment</button></div>
+</article></section>
+<section class="day" id="y2026-12-07" data-date="2026-12-07"><h2><span class="hex"></span>Mon Dec 7</h2><article class="post" id="y2026-12-07-1400">
+<header><div class="when"><b>7:00 AM PT</b><span>ADHD POV series · Day 16 · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag ai">AI-generated · turn on the AI label</span></div></header>
+<h3>POV: ADHD and the lost remote</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/pov-16-lost-remote.mp4" download><img src="assets/posting-kit/thumbs/pov-16-lost-remote-cover.jpg" alt="POV: ADHD and the lost remote, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/pov-16-lost-remote.mp4" download>Reel · 9:16 video<span>pov-16-lost-remote.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/pov-16-lost-remote-cover.jpg" download>Cover · 9:16<span>pov-16-lost-remote-cover.jpg</span></a><a class="btn ghost" href="assets/posting-kit/reels/pov-16-lost-remote-tiktok.mp4" download>TikTok · 9:16 video<span>pov-16-lost-remote-tiktok.mp4</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Upload in YouTube Studio and schedule for Mon Dec 7, 7:00 AM PT. Altered or synthetic content: Yes. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it. Skip this if it&#x27;s already on YouTube.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">POV: ADHD and the lost remote #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="POV: ADHD and the lost remote #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">Digging through the couch for the remote. It was in my hand… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #TVRemote #POV #ShevaStudio</p><button type="button" class="copy" data-copy="Digging through the couch for the remote. It was in my hand… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #TVRemote #POV #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, lost remote, TV remote, couch, neurodivergent, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, lost remote, TV remote, couch, neurodivergent, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">What have you searched for that was in your hand the whole time? I read every reply.</p><button type="button" class="copy" data-copy="What have you searched for that was in your hand the whole time? I read every reply.">Copy pinned comment</button></div>
+</article><article class="post" id="y2026-12-07-0900">
+<header><div class="when"><b>9:00 AM PT</b><span>ADHD POV series · Day 4 (make-up) · Bonus · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag ai">AI-generated · turn on the AI label</span></div></header>
+<h3>POV: ADHD and the podcast</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/pov-04-the-podcast.mp4" download><img src="assets/posting-kit/thumbs/pov-04-the-podcast-cover.jpg" alt="POV: ADHD and the podcast, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/pov-04-the-podcast.mp4" download>Reel · 9:16 video<span>pov-04-the-podcast.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/pov-04-the-podcast-cover.jpg" download>Cover · 9:16<span>pov-04-the-podcast-cover.jpg</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Upload in YouTube Studio and schedule for Mon Dec 7, 9:00 AM PT. Altered or synthetic content: Yes. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">POV: ADHD and the podcast #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="POV: ADHD and the podcast #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">Rewinding the same 30 seconds again. Still didn&#x27;t catch it… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #Podcast #POV #ShevaStudio</p><button type="button" class="copy" data-copy="Rewinding the same 30 seconds again. Still didn&#x27;t catch it… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #Podcast #POV #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, podcast, zoning out, neurodivergent, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, podcast, zoning out, neurodivergent, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">How many times have you rewound the same part? I read every reply.</p><button type="button" class="copy" data-copy="How many times have you rewound the same part? I read every reply.">Copy pinned comment</button></div>
+</article><article class="post" id="y2026-12-02-1400">
+<header><div class="when"><b>12:00 PM PT</b><span>ADHD POV series · Day 11 · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag ai">AI-generated · turn on the AI label</span></div></header>
+<h3>POV: ADHD and a two-sentence email</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/pov-11-draft-email.mp4" download><img src="assets/posting-kit/thumbs/pov-11-draft-email-cover.jpg" alt="POV: ADHD and a two-sentence email, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/pov-11-draft-email.mp4" download>Reel · 9:16 video<span>pov-11-draft-email.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/pov-11-draft-email-cover.jpg" download>Cover · 9:16<span>pov-11-draft-email-cover.jpg</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Missed its first slot, so schedule it for Mon Dec 7, 12:00 PM PT. Altered or synthetic content: Yes. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it. Skip this if it&#x27;s already on YouTube.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">POV: ADHD and the Two-Sentence Email #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="POV: ADHD and the Two-Sentence Email #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">That&#x27;s been in drafts for 3 days. Brain offline… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #ADHDHumor #POV #ShevaStudio</p><button type="button" class="copy" data-copy="That&#x27;s been in drafts for 3 days. Brain offline… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #ADHDHumor #POV #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, ADHD humor, email, procrastination, work from home, neurodivergent, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, ADHD humor, email, procrastination, work from home, neurodivergent, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">How long has your oldest draft been sitting there? I read every reply.</p><button type="button" class="copy" data-copy="How long has your oldest draft been sitting there? I read every reply.">Copy pinned comment</button></div>
+</article></section>
+<section class="day" id="y2026-12-08" data-date="2026-12-08"><h2><span class="hex"></span>Tue Dec 8</h2><article class="post" id="y2026-12-08-1400">
+<header><div class="when"><b>7:00 AM PT</b><span>ADHD POV series · Day 17 · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag ai">AI-generated · turn on the AI label</span></div></header>
+<h3>POV: ADHD and finding your keys</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/pov-17-finding-keys.mp4" download><img src="assets/posting-kit/thumbs/pov-17-finding-keys-cover.jpg" alt="POV: ADHD and finding your keys, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/pov-17-finding-keys.mp4" download>Reel · 9:16 video<span>pov-17-finding-keys.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/pov-17-finding-keys-cover.jpg" download>Cover · 9:16<span>pov-17-finding-keys-cover.jpg</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Upload in YouTube Studio and schedule for Tue Dec 8, 7:00 AM PT. Altered or synthetic content: Yes. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it. Skip this if it&#x27;s already on YouTube.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">POV: ADHD and finding your keys #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="POV: ADHD and finding your keys #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">Patting every pocket for my keys. They were on my finger… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #CarKeys #POV #ShevaStudio</p><button type="button" class="copy" data-copy="Patting every pocket for my keys. They were on my finger… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #CarKeys #POV #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, lost keys, car keys, keys jingle, neurodivergent, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, lost keys, car keys, keys jingle, neurodivergent, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">Where do your keys usually turn up? I read every reply.</p><button type="button" class="copy" data-copy="Where do your keys usually turn up? I read every reply.">Copy pinned comment</button></div>
+</article><article class="post" id="y2026-12-08-0900">
+<header><div class="when"><b>9:00 AM PT</b><span>ADHD POV series · Day 5 (make-up) · Bonus · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag ai">AI-generated · turn on the AI label</span></div></header>
+<h3>POV: ADHD and the oven</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/pov-05-the-oven.mp4" download><img src="assets/posting-kit/thumbs/pov-05-the-oven-cover.jpg" alt="POV: ADHD and the oven, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/pov-05-the-oven.mp4" download>Reel · 9:16 video<span>pov-05-the-oven.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/pov-05-the-oven-cover.jpg" download>Cover · 9:16<span>pov-05-the-oven-cover.jpg</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Upload in YouTube Studio and schedule for Tue Dec 8, 9:00 AM PT. Altered or synthetic content: Yes. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">POV: ADHD and the oven #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="POV: ADHD and the oven #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">Opened the oven. Forgot why… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #Kitchen #POV #ShevaStudio</p><button type="button" class="copy" data-copy="Opened the oven. Forgot why… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #Kitchen #POV #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, oven, forgetting why, kitchen, neurodivergent, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, oven, forgetting why, kitchen, neurodivergent, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">What did you open today and forget why? I read every reply.</p><button type="button" class="copy" data-copy="What did you open today and forget why? I read every reply.">Copy pinned comment</button></div>
+</article><article class="post" id="y2026-12-03-1400">
+<header><div class="when"><b>12:00 PM PT</b><span>ADHD POV series · Day 12 · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag ai">AI-generated · turn on the AI label</span></div></header>
+<h3>POV: ADHD and accessibility</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/pov-12-accessibility-captions.mp4" download><img src="assets/posting-kit/thumbs/pov-12-accessibility-captions-cover.jpg" alt="POV: ADHD and accessibility, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/pov-12-accessibility-captions.mp4" download>Reel · 9:16 video<span>pov-12-accessibility-captions.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/pov-12-accessibility-captions-cover.jpg" download>Cover · 9:16<span>pov-12-accessibility-captions-cover.jpg</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Upload in YouTube Studio and schedule for Tue Dec 8, 12:00 PM PT. Altered or synthetic content: Yes. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">POV: ADHD and Accessibility, Captions On #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="POV: ADHD and Accessibility, Captions On #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">Adding captions so everyone gets the post. Access on… 42 tabs open.
+
+Captions help Deaf and hard of hearing viewers, anyone watching on mute, and ADHD brains that focus better with words on screen. Dec 3 is the International Day of Persons with Disabilities.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #Accessibility #POV #ShevaStudio</p><button type="button" class="copy" data-copy="Adding captions so everyone gets the post. Access on… 42 tabs open.
+
+Captions help Deaf and hard of hearing viewers, anyone watching on mute, and ADHD brains that focus better with words on screen. Dec 3 is the International Day of Persons with Disabilities.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #Accessibility #POV #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, ADHD humor, accessibility, captions, closed captions, International Day of Persons with Disabilities, neurodivergent, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, ADHD humor, accessibility, captions, closed captions, International Day of Persons with Disabilities, neurodivergent, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">Captions on or off when you watch? I read every reply.</p><button type="button" class="copy" data-copy="Captions on or off when you watch? I read every reply.">Copy pinned comment</button></div>
+</article></section>
+<section class="day" id="y2026-12-09" data-date="2026-12-09"><h2><span class="hex"></span>Wed Dec 9</h2><article class="post" id="y2026-12-09-1400">
+<header><div class="when"><b>7:00 AM PT</b><span>ADHD POV series · Day 18 · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag ai">AI-generated · turn on the AI label</span></div></header>
+<h3>POV: ADHD and the laundry basket</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/pov-18-laundry-basket.mp4" download><img src="assets/posting-kit/thumbs/pov-18-laundry-basket-cover.jpg" alt="POV: ADHD and the laundry basket, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/pov-18-laundry-basket.mp4" download>Reel · 9:16 video<span>pov-18-laundry-basket.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/pov-18-laundry-basket-cover.jpg" download>Cover · 9:16<span>pov-18-laundry-basket-cover.jpg</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Upload in YouTube Studio and schedule for Wed Dec 9, 7:00 AM PT. Altered or synthetic content: Yes. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">POV: ADHD and the laundry basket #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="POV: ADHD and the laundry basket #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">Folding the laundry like a functional adult. Fold. Unfold. Repeat… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #LaundryDay #POV #ShevaStudio</p><button type="button" class="copy" data-copy="Folding the laundry like a functional adult. Fold. Unfold. Repeat… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #LaundryDay #POV #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, laundry, folding laundry, laundry basket, neurodivergent, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, laundry, folding laundry, laundry basket, neurodivergent, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">How long does your clean laundry live in the basket? I read every reply.</p><button type="button" class="copy" data-copy="How long does your clean laundry live in the basket? I read every reply.">Copy pinned comment</button></div>
+</article><article class="post" id="y2026-12-03-0900">
+<header><div class="when"><b>9:00 AM PT</b><span>ADHD POV series · Bonus · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag plain">Real footage · no AI label</span></div></header>
+<h3>POV: ADHD and the iced latte</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/latte-timejump.mp4" download><img src="assets/posting-kit/thumbs/latte-timejump-cover.jpg" alt="POV: ADHD and the iced latte, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/latte-timejump.mp4" download>Reel · 9:16 video<span>latte-timejump.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/latte-timejump-cover.jpg" download>Cover · 9:16<span>latte-timejump-cover.jpg</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Upload in YouTube Studio and schedule for Wed Dec 9, 9:00 AM PT. Altered or synthetic content: No. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">POV: ADHD and the Iced Latte #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="POV: ADHD and the Iced Latte #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">Made it so I could focus. 3 hours later… still full. 42 tabs open.
+
+Real footage, real latte, real chaos.
+
+#ADHD #ASMR #IcedLatte #POV #ShevaStudio</p><button type="button" class="copy" data-copy="Made it so I could focus. 3 hours later… still full. 42 tabs open.
+
+Real footage, real latte, real chaos.
+
+#ADHD #ASMR #IcedLatte #POV #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, ADHD ASMR, coffee ASMR, iced latte, iced latte ASMR, ice sounds, ADHD, ADHD POV, ADHD humor, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, ADHD ASMR, coffee ASMR, iced latte, iced latte ASMR, ice sounds, ADHD, ADHD POV, ADHD humor, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">How long does your coffee last before you remember it? I read every reply.</p><button type="button" class="copy" data-copy="How long does your coffee last before you remember it? I read every reply.">Copy pinned comment</button></div>
+</article><article class="post" id="y2026-12-01-1400">
+<header><div class="when"><b>12:00 PM PT</b><span>ADHD POV series · Day 10 · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag ai">AI-generated · turn on the AI label</span></div></header>
+<h3>POV: ADHD and Giving Tuesday</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/pov-10-giving-tuesday.mp4" download><img src="assets/posting-kit/thumbs/pov-10-giving-tuesday-cover.jpg" alt="POV: ADHD and Giving Tuesday, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/pov-10-giving-tuesday.mp4" download>Reel · 9:16 video<span>pov-10-giving-tuesday.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/pov-10-giving-tuesday-cover.jpg" download>Cover · 9:16<span>pov-10-giving-tuesday-cover.jpg</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Missed its first slot, so schedule it for Wed Dec 9, 12:00 PM PT. Altered or synthetic content: Yes. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it. Skip this if it&#x27;s already on YouTube.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">POV: ADHD and Wanting to Help #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="POV: ADHD and Wanting to Help #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">Wanting to help and opening 9 tabs. Big heart… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #Kindness #POV #ShevaStudio</p><button type="button" class="copy" data-copy="Wanting to help and opening 9 tabs. Big heart… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #Kindness #POV #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, giving back, wanting to help, kindness, neurodivergent, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, giving back, wanting to help, kindness, neurodivergent, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">What cause are you giving to this year? I read every reply.</p><button type="button" class="copy" data-copy="What cause are you giving to this year? I read every reply.">Copy pinned comment</button></div>
+</article></section>
+<section class="day" id="y2026-12-10" data-date="2026-12-10"><h2><span class="hex"></span>Thu Dec 10</h2><article class="post" id="y2026-12-10-1400">
+<header><div class="when"><b>7:00 AM PT</b><span>ADHD POV series · Day 19 · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag ai">AI-generated · turn on the AI label</span></div></header>
+<h3>POV: ADHD and the recipe</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/pov-19-the-recipe.mp4" download><img src="assets/posting-kit/thumbs/pov-19-the-recipe-cover.jpg" alt="POV: ADHD and the recipe, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/pov-19-the-recipe.mp4" download>Reel · 9:16 video<span>pov-19-the-recipe.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/pov-19-the-recipe-cover.jpg" download>Cover · 9:16<span>pov-19-the-recipe-cover.jpg</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Upload in YouTube Studio and schedule for Thu Dec 10, 7:00 AM PT. Altered or synthetic content: Yes. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">POV: ADHD and the recipe #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="POV: ADHD and the recipe #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">Following the recipe step by step. Started it twice… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #Baking #POV #ShevaStudio</p><button type="button" class="copy" data-copy="Following the recipe step by step. Started it twice… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #Baking #POV #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, ADHD ASMR, baking ASMR, ADHD, ADHD POV, baking, cracking eggs, whisking, neurodivergent, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, ADHD ASMR, baking ASMR, ADHD, ADHD POV, baking, cracking eggs, whisking, neurodivergent, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">What&#x27;s the most times you&#x27;ve started the same recipe? I read every reply.</p><button type="button" class="copy" data-copy="What&#x27;s the most times you&#x27;ve started the same recipe? I read every reply.">Copy pinned comment</button></div>
+</article><article class="post" id="y2026-12-05-0800">
+<header><div class="when"><b>9:00 AM PT</b><span>Coffee ASMR · Bonus · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag plain">Real footage · no AI label</span></div></header>
+<h3>ASMR: the ADHD focus latte</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/latte-asmr.mp4" download><img src="assets/posting-kit/thumbs/latte-asmr-cover.jpg" alt="ASMR: the ADHD focus latte, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/latte-asmr.mp4" download>Reel · 9:16 video<span>latte-asmr.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/latte-asmr-cover.jpg" download>Cover · 9:16<span>latte-asmr-cover.jpg</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Upload in YouTube Studio and schedule for Thu Dec 10, 9:00 AM PT. Altered or synthetic content: No. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">ASMR: The ADHD Focus Latte #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="ASMR: The ADHD Focus Latte #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">Brain: loading… brain: online-ish. Iced latte ASMR, real footage from my kitchen.
+
+#ADHD #ASMR #CoffeeASMR #IcedLatte #ShevaStudio</p><button type="button" class="copy" data-copy="Brain: loading… brain: online-ish. Iced latte ASMR, real footage from my kitchen.
+
+#ADHD #ASMR #CoffeeASMR #IcedLatte #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, coffee ASMR, iced latte ASMR, iced coffee, ice sounds, ADHD ASMR, ADHD, focus, morning routine, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, coffee ASMR, iced latte ASMR, iced coffee, ice sounds, ADHD ASMR, ADHD, focus, morning routine, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">What&#x27;s in your focus drink? I read every reply.</p><button type="button" class="copy" data-copy="What&#x27;s in your focus drink? I read every reply.">Copy pinned comment</button></div>
+</article><article class="post" id="y2026-12-04-0800">
+<header><div class="when"><b>12:00 PM PT</b><span>ADHD POV series · Day 13 · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag ai">AI-generated · turn on the AI label</span></div></header>
+<h3>POV: ADHD and National Cookie Day</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/pov-13-national-cookie-day.mp4" download><img src="assets/posting-kit/thumbs/pov-13-national-cookie-day-cover.jpg" alt="POV: ADHD and National Cookie Day, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/pov-13-national-cookie-day.mp4" download>Reel · 9:16 video<span>pov-13-national-cookie-day.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/pov-13-national-cookie-day-cover.jpg" download>Cover · 9:16<span>pov-13-national-cookie-day-cover.jpg</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Upload in YouTube Studio and schedule for Thu Dec 10, 12:00 PM PT. Altered or synthetic content: Yes. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">POV: ADHD and Baking Cookies #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="POV: ADHD and Baking Cookies #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">Making cookies and forgetting the oven. Preheat? What preheat… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #Baking #POV #ShevaStudio</p><button type="button" class="copy" data-copy="Making cookies and forgetting the oven. Preheat? What preheat… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #Baking #POV #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, ADHD humor, baking ASMR, baking cookies, cookies, neurodivergent, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, ADHD humor, baking ASMR, baking cookies, cookies, neurodivergent, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">What&#x27;s the step you always skip? I read every reply.</p><button type="button" class="copy" data-copy="What&#x27;s the step you always skip? I read every reply.">Copy pinned comment</button></div>
+</article></section>
+<section class="day" id="y2026-12-11" data-date="2026-12-11"><h2><span class="hex"></span>Fri Dec 11</h2><article class="post" id="y2026-12-03-1200">
+<header><div class="when"><b>12:00 PM PT</b><span>YouTube only · Real-sound ASMR · Short</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">YouTube Short</span><span class="tag plain">Real footage · no AI label</span></div></header>
+<h3>Fjord fog ASMR</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/asmr-fjord-mist.mp4" download><img src="assets/posting-kit/thumbs/asmr-fjord-mist-cover.jpg" alt="Fjord fog ASMR, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/asmr-fjord-mist.mp4" download>Short · 9:16 video<span>asmr-fjord-mist.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/asmr-fjord-mist-cover.jpg" download>Cover · 9:16<span>asmr-fjord-mist-cover.jpg</span></a></div></div>
+<p class="small">YouTube Shorts: upload in YouTube Studio and schedule for Fri Dec 11, 12:00 PM PT. Altered or synthetic content: No. Made for kids: No. Add it to a new playlist named Real Sound ASMR. Set Related video to the Alaska ASMR long video (live Sun Dec 6).</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">Fjord Fog ASMR: Alaska, Natural Sound</p><button type="button" class="copy" data-copy="Fjord Fog ASMR: Alaska, Natural Sound">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">You can hear the fog roll over the water. An Alaska fjord, natural sound only, no music.
+
+Where would you go to hear nothing but this?
+
+#ASMR #NatureSounds #Alaska #Fjord #ShevaStudio</p><button type="button" class="copy" data-copy="You can hear the fog roll over the water. An Alaska fjord, natural sound only, no music.
+
+Where would you go to hear nothing but this?
+
+#ASMR #NatureSounds #Alaska #Fjord #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, nature sounds, fog sounds, Alaska, Alaska ASMR, fjord, ocean sounds, relaxing sounds, natural sound, no music, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, nature sounds, fog sounds, Alaska, Alaska ASMR, fjord, ocean sounds, relaxing sounds, natural sound, no music, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">You pick: fog, rain or snow sounds next? I read every reply.</p><button type="button" class="copy" data-copy="You pick: fog, rain or snow sounds next? I read every reply.">Copy pinned comment</button></div>
+</article></section>
+<section class="day" id="y2026-12-16" data-date="2026-12-16"><h2><span class="hex"></span>Wed Dec 16</h2><article class="post" id="y2026-12-16-1400">
+<header><div class="when"><b>7:00 AM PT</b><span>ADHD POV series · Day 25 · Reel</span></div><div class="tags"><span class="tag ok">Files ready</span><span class="tag plain">Reel</span><span class="tag ai">AI-generated · turn on the AI label</span></div></header>
+<h3>POV: ADHD and hydration</h3>
+<div class="assets photo"><a href="assets/posting-kit/reels/pov-25-hydration.mp4" download><img src="assets/posting-kit/thumbs/pov-25-hydration-cover.jpg" alt="POV: ADHD and hydration, cover" loading="lazy" width="180" height="320"></a>
+<div class="dl"><a class="btn" href="assets/posting-kit/reels/pov-25-hydration.mp4" download>Reel · 9:16 video<span>pov-25-hydration.mp4</span></a><a class="btn ghost" href="assets/posting-kit/covers/pov-25-hydration-cover.jpg" download>Cover · 9:16<span>pov-25-hydration-cover.jpg</span></a></div></div>
+<p class="small">YouTube Shorts: same video. Upload in YouTube Studio and schedule for Wed Dec 16, 7:00 AM PT. Altered or synthetic content: Yes. Made for kids: No. Add it to the 42 Tabs Open: ADHD POV + ASMR playlist. Use the cover as the thumbnail if Studio offers it.</p>
+<div class="cap"><span class="lab">YouTube · Title</span><p class="captext">POV: ADHD and hydration #ADHD #ASMR #Shorts</p><button type="button" class="copy" data-copy="POV: ADHD and hydration #ADHD #ASMR #Shorts">Copy title</button></div>
+<div class="cap"><span class="lab">YouTube · Description</span><p class="captext">Pouring a fresh glass to stay hydrated. Three glasses, one sip… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #Hydration #POV #ShevaStudio</p><button type="button" class="copy" data-copy="Pouring a fresh glass to stay hydrated. Three glasses, one sip… 42 tabs open.
+
+AI made the visuals with my prompts. The chaos is 100% me.
+
+#ADHD #ASMR #Hydration #POV #ShevaStudio">Copy description</button></div>
+<div class="cap"><span class="lab">YouTube · Tags</span><p class="captext">ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, hydration, water ASMR, ice ASMR, neurodivergent, Sheva Studio</p><button type="button" class="copy" data-copy="ASMR, ADHD ASMR, ASMR sounds, ADHD, ADHD POV, hydration, water ASMR, ice ASMR, neurodivergent, Sheva Studio">Copy tags</button></div>
+<div class="cap"><span class="lab">YouTube · Pinned Comment</span><p class="captext">How many half-finished glasses are near you right now? I read every reply.</p><button type="button" class="copy" data-copy="How many half-finished glasses are near you right now? I read every reply.">Copy pinned comment</button></div>
+</article></section>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.getAttribute('data-copy');
+    var done=function(){var o=b.textContent;b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent=o;b.classList.remove('done')},1600)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){sel(b)})}else{sel(b)}
+  });
+});
+function sel(b){var p=b.parentNode.querySelector('.captext');var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+try{
+  var today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date());
+  document.querySelectorAll('.day').forEach(function(d){if(d.dataset.date<today)d.classList.add('past')});
+  var a=document.querySelector('#jump a[href="#d'+today+'"]');if(a)a.classList.add('today');
+}catch(e){}
+</script>
+</body>
+</html>
