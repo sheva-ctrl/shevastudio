@@ -60,12 +60,17 @@
 
 
   /* Creator Lab week */
-  .week{list-style:none;display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
-  .week li{display:flex;align-items:baseline;gap:12px}
-  .week .d{flex:none;width:40px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--violet);text-transform:uppercase}
-  .week b{font-weight:600;font-size:15.5px}
-  .week small{display:block;color:var(--muted);font-size:13px;font-weight:300}
-  .week .pop{padding-top:8px;border-top:1px dashed var(--line)}
+  .week{list-style:none;display:grid;gap:8px}
+  .week li{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px 10px 10px;min-height:60px;transition:border-color .15s ease,box-shadow .15s ease}
+  .week .d{flex:none;width:48px;height:40px;border-radius:12px;background:#F4F1FB;color:var(--violet);display:grid;place-items:center;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .week b{font-weight:600;font-size:16px;line-height:1.25;display:block}
+  .week small{display:block;color:var(--muted);font-size:13.5px;font-weight:300;line-height:1.35}
+  .week li.today{border:2px solid var(--violet);box-shadow:0 8px 22px rgba(123,63,242,.14)}
+  .week li.today .d{background:var(--violet);color:#fff}
+  .week li.today b::after{content:"TODAY";margin-left:8px;padding:2px 7px;border-radius:999px;background:var(--ink);color:#fff;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.06em;vertical-align:middle}
+  .week li.pop .d{background:#E3F5F2;color:var(--teal)}
+  .week li.pop.today .d{background:var(--teal);color:#fff}
+  .sub{color:var(--muted);font-size:14px;font-weight:300;margin:-6px 4px 12px}
 
   /* Tap-to-open sections */
   details.more{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
@@ -113,11 +118,11 @@
     <div class="links">
       <a class="link feature" href="https://www.tiktok.com/@sheva.studio" target="_blank" rel="noopener">
         <span class="ico"><img src="https://www.google.com/s2/favicons?domain=tiktok.com&sz=64" alt=""></span>
-        <span class="t"><b>Watch Me LIVE on TikTok</b><small>Hit Follow so you get the ping when class starts.</small></span><span class="go" aria-hidden="true">→</span>
+        <span class="t"><b>Watch Me LIVE on TikTok</b><small>Tap Follow to get a ping when class starts.</small></span><span class="go" aria-hidden="true">→</span>
       </a>
       <a class="link" href="https://discord.gg/Be2PRExkXy" target="_blank" rel="noopener">
         <span class="ico"><img src="https://www.google.com/s2/favicons?domain=discord.com&sz=64" alt=""></span>
-        <span class="t"><b>Join the 42Tabs Discord</b><small>Going-LIVE pings, battle plans, and the crew. Free to join.</small></span><span class="go" aria-hidden="true">→</span>
+        <span class="t"><b>Join the 42Tabs Discord</b><small>Free. Meet creators, get LIVE pings.</small></span><span class="go" aria-hidden="true">→</span>
       </a>
     </div>
   </section>
@@ -126,13 +131,14 @@
   <!-- 2b. Creator Lab week -->
   <section class="group" aria-labelledby="g-lab">
     <p class="label" id="g-lab">Creator Lab: this week</p>
+    <p class="sub">Same time every day: 8 AM + 3 PM PT.</p>
     <ul class="week">
-      <li><span class="d">Mon</span><span><b>Monday Forecast</b><small>Plan your week of posts and LIVEs.</small></span></li>
-      <li><span class="d">Tue</span><span><b>Tuesday Tech Take</b><small>One AI tool that saves creators time.</small></span></li>
-      <li><span class="d">Wed</span><span><b>What's Happening Wednesday</b><small>Algorithm Watch: TikTok updates, explained.</small></span></li>
-      <li><span class="d">Thu</span><span><b>Thursday Flop Autopsy</b><small>We open a flopped video and find out why.</small></span></li>
-      <li><span class="d">Fri</span><span><b>Friday Agree?</b><small>Creator myths. You vote agree or disagree.</small></span></li>
-      <li class="pop"><span class="d">Pop</span><span><b>Recess!</b><small>Pop-up creator meetup. Say hi, follow each other.</small></span></li>
+      <li data-day="1"><span class="d">Mon</span><span><b>Monday Forecast</b><small>Plan your week of posts and LIVEs.</small></span></li>
+      <li data-day="2"><span class="d">Tue</span><span><b>Tuesday Tech Take</b><small>One AI tool that saves you time.</small></span></li>
+      <li data-day="3"><span class="d">Wed</span><span><b>What's Happening Wednesday</b><small>Algorithm Watch: TikTok updates, explained.</small></span></li>
+      <li data-day="4"><span class="d">Thu</span><span><b>Thursday Flop Autopsy</b><small>We find out why a video flopped.</small></span></li>
+      <li data-day="5"><span class="d">Fri</span><span><b>Friday Agree?</b><small>Creator myths. You vote.</small></span></li>
+      <li class="pop" data-day="0,6"><span class="d">Pop</span><span><b>Recess!</b><small>Pop-up meetup. Say hi, follow each other.</small></span></li>
     </ul>
   </section>
 
@@ -157,7 +163,7 @@
     <div class="links">
       <a class="link" href="https://www.tiktok.com/t/ZPNv3YGEh/" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">🚀</span>
-        <span class="t"><b>Join GravitasQ</b><small>The TikTok LIVE agency I host with. You get training, a manager, and battles set up for you.</small></span><span class="go" aria-hidden="true">→</span>
+        <span class="t"><b>Join GravitasQ</b><small>The LIVE agency I host with. Training, a manager, and battles set up for you.</small></span><span class="go" aria-hidden="true">→</span>
       </a>
       <a class="link" href="https://weare.gravitasq.com/creator-program" target="_blank" rel="noopener">
         <span class="ico" aria-hidden="true">📋</span>
@@ -244,5 +250,13 @@
   </footer>
 
 </main>
+<script>
+(function(){try{
+  var d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'})).getDay();
+  document.querySelectorAll('.week li').forEach(function(li){
+    if(li.dataset.day.split(',').indexOf(String(d))>-1) li.classList.add('today');
+  });
+}catch(e){}})();
+</script>
 </body>
 </html>
