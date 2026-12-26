@@ -44,7 +44,7 @@
   @media (min-width:960px){.grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:36px;align-items:start}.stage-col{position:sticky;top:16px}}
 
   /* stage */
-  .stage{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 14px 20px;text-align:center;position:relative}
+  .stage{overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 14px 20px;text-align:center;position:relative}
   .stage h2{font-weight:800;font-size:clamp(24px,6.6vw,34px);line-height:1.1;letter-spacing:-.015em;padding:0 6px;overflow-wrap:anywhere}
   .wheel-box{position:relative;width:100%;max-width:540px;aspect-ratio:1;margin:12px auto 0;touch-action:manipulation}
   .wheel-box .shade{position:absolute;left:.5%;top:3%;width:94%;height:94%;border-radius:50%;background:var(--ink);box-shadow:0 14px 34px rgba(30,24,48,.26)}
@@ -990,6 +990,7 @@ if(window.ResizeObserver) new ResizeObserver(function(){ if(!spinning) paint(); 
       <p class="ss-foot-h">Creators</p>
       <ul>
         <li><a href="/creator-lab/">Creator Lab</a></li>
+        <li><a href="/wheel/">Spin the Wheel</a></li>
         <li><a href="/field-guides.html">Creator Field Guides</a></li>
         <li><a href="/playbooks/">Free Focus Playbook</a></li>
         <li><a href="/no-brainer-decks.html">No-Brainer Decks</a></li>
