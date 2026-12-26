@@ -44,7 +44,7 @@
   @media (min-width:960px){.grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:36px;align-items:start}.stage-col{position:sticky;top:16px}}
 
   /* stage */
-  .stage{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 14px 20px;text-align:center;position:relative}
+  .stage{overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 14px 20px;text-align:center;position:relative}
   .stage h2{font-weight:800;font-size:clamp(24px,6.6vw,34px);line-height:1.1;letter-spacing:-.015em;padding:0 6px;overflow-wrap:anywhere}
   .wheel-box{position:relative;width:100%;max-width:540px;aspect-ratio:1;margin:12px auto 0;touch-action:manipulation}
   .wheel-box .shade{position:absolute;left:.5%;top:3%;width:94%;height:94%;border-radius:50%;background:var(--ink);box-shadow:0 14px 34px rgba(30,24,48,.26)}
@@ -782,7 +782,7 @@ function makeShot(){
 function openShare(p){
   active = p; stopConfetti(); $('winView').hidden = true; $('shareView').hidden = false;
   if(!dlg.open) dlg.showModal();
-  $('post').value = postText(p); drawShapes(); makeShot(); $('shareHead').focus(); document.querySelector('.dlg-scroll').scrollTop = 0;
+  $('post').value = postText(p); if($('copyPost')._help){ $('copyPost')._help.remove(); $('copyPost')._help = null; } drawShapes(); makeShot(); $('shareHead').focus(); document.querySelector('.dlg-scroll').scrollTop = 0;
 }
 function drawShapes(){
   var box = $('shapes'); box.textContent = '';
@@ -802,11 +802,30 @@ function saveBlob(b, name){
   setTimeout(function(){ URL.revokeObjectURL(u); }, 20000); say('Saved. Look in your downloads.');
 }
 $('saveImg').onclick = function(){ if(blob) saveBlob(blob, fileName()); };
-function copy(t, ok){
-  function old(){ var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0;font-size:16px'; (dlg.open ? dlg : document.body).appendChild(a); a.select(); var r = false; try{ r = document.execCommand('copy'); }catch(e){} a.remove(); say(r ? ok : 'Press and hold the words to copy them.'); }
-  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ say(ok); }, old); else old();
+/* Copies two ways inside the same tap, because some phones and in-app browsers block one or the other.
+   If both are blocked, the words are highlighted in a box so they can be copied by hand. */
+function copyNow(t){
+  var hit = false, sel = window.getSelection(), s = document.createElement('span'), r = document.createRange();
+  function put(e){ e.preventDefault(); e.stopPropagation(); if(e.clipboardData){ e.clipboardData.setData('text/plain', t); hit = true; } }
+  s.textContent = t; s.setAttribute('aria-hidden','true'); s.style.cssText = 'position:fixed;left:0;top:0;opacity:.01;white-space:pre-wrap;font-size:16px;-webkit-user-select:text;user-select:text;pointer-events:none';
+  (dlg.open ? dlg : document.body).appendChild(s); document.addEventListener('copy', put, true);
+  try{ sel.removeAllRanges(); r.selectNodeContents(s); sel.addRange(r); hit = document.execCommand('copy') && hit; }catch(e){ hit = false; }
+  document.removeEventListener('copy', put, true); try{ sel.removeAllRanges(); }catch(e){} s.remove(); return hit;
 }
-$('copyPost').onclick = function(){ copy($('post').value, 'Copied. Paste it with your picture.'); };
+function copy(t, ok, btn, box){
+  var first = copyNow(t), label = btn.getAttribute('data-label') || btn.textContent, help = btn._help;
+  btn.setAttribute('data-label', label); if(help){ help.remove(); btn._help = null; }
+  function yes(){ say(ok); btn.textContent = 'Copied'; clearTimeout(btn._t); btn._t = setTimeout(function(){ btn.textContent = label; }, 2500); }
+  function no(){
+    var h = btn._help = document.createElement('div'), p = document.createElement('p'), a = box; h.style.cssText = 'flex-basis:100%;width:100%'; p.className = 'empty'; p.style.marginTop = '8px'; p.setAttribute('role','alert');
+    p.textContent = 'Your browser blocked the button. The words are highlighted: press on them, then tap Copy.'; h.appendChild(p);
+    if(!a){ a = document.createElement('textarea'); a.readOnly = true; a.rows = 5; a.value = t; a.style.marginTop = '8px'; a.setAttribute('aria-label','Words to copy'); h.appendChild(a); }
+    btn.parentNode.insertBefore(h, btn.nextSibling); a.focus(); a.setSelectionRange(0, a.value.length);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(yes, function(){ first ? yes() : no(); });
+  else first ? yes() : no();
+}
+$('copyPost').onclick = function(){ copy($('post').value, 'Copied. Paste it with your picture.', this, $('post')); };
 
 /* ---------- results list ---------- */
 function mini(label, fn, aria){ var b = document.createElement('button'); b.type = 'button'; b.className = 'mini'; b.textContent = label; if(aria) b.setAttribute('aria-label', aria); b.onclick = fn; return b; }
@@ -816,7 +835,7 @@ function renderPicks(){
   picks.forEach(function(p){ ul.appendChild(item(p.name, p.title + ' · ' + when(p.time), [mini('Share', function(){ openShare(p); }, 'Share the result: ' + p.name)])); });
   $('noPicks').hidden = !!picks.length; $('pickActs').hidden = !picks.length && !cur.out.length; $('putBack').hidden = !cur.out.length;
 }
-$('copyAll').onclick = function(){ copy(picks.slice().reverse().map(function(p,i){ return (i+1) + '. ' + p.name + ' (' + when(p.time) + ')'; }).join('\n'), 'List copied.'); };
+$('copyAll').onclick = function(){ copy(picks.slice().reverse().map(function(p,i){ return (i+1) + '. ' + p.name + ' (' + when(p.time) + ')'; }).join('\n'), 'List copied.', this); };
 $('clearPicks').onclick = function(){ var old = picks; picks = []; persist(); renderPicks(); say('Results cleared.', function(){ picks = old; persist(); renderPicks(); }); };
 $('putBack').onclick = function(){ var b = snap(); cur.text = lines().concat(cur.out).join('\n'); cur.out = []; apply(); say('Everyone is back on the wheel.', b); };
 
@@ -925,7 +944,7 @@ $('linkBtn').onclick = function(){
   var o = {preset:cur.preset, item:cur.item, title:cur.title, line:cur.line, text:lines().join('\n'), sample:cur.sample, set:cur.set, center:cur.center === 'photo' ? 'star' : cur.center, brand:cur.brand, remove:cur.remove};
   if(cur.set === 'custom') o.custom = cur.custom;
   var u = SITE + '#w=' + pack(o); if(u.length > 8000){ say('This list is too long for a link. Save it on this device instead.'); return; }
-  copy(u, 'Link copied.');
+  copy(u, 'Link copied.', this);
 };
 
 /* ---------- big screen ---------- */
@@ -990,6 +1009,7 @@ if(window.ResizeObserver) new ResizeObserver(function(){ if(!spinning) paint(); 
       <p class="ss-foot-h">Creators</p>
       <ul>
         <li><a href="/creator-lab/">Creator Lab</a></li>
+        <li><a href="/wheel/">Spin the Wheel</a></li>
         <li><a href="/field-guides.html">Creator Field Guides</a></li>
         <li><a href="/playbooks/">Free Focus Playbook</a></li>
         <li><a href="/no-brainer-decks.html">No-Brainer Decks</a></li>
