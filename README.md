@@ -15,6 +15,7 @@ Sheva Studio Intros and How-Tos — a small site for learning AI and building AD
 | `no-brainer-decks.html` | Pre-made ADHD challenge carousels — grab the slides, post them |
 | `card-flip-generator.html` | Build your own dark/light carousel decks — editable, exportable as PNG |
 | `creator-lab/` | Creator Lab — the daily TikTok LIVE class for creators: week plan, Roll Call, 50 you-first hooks, niche check, LIVE preheat, frags |
+| `wheel/` | Spin the Wheel — random name and winner picker with a shareable result picture. Runs in the browser; names are saved on the visitor's device only. `/wheel/#gift=elliptical` opens it with the item filled in |
 
 ## Notes
 
