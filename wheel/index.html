@@ -32,12 +32,17 @@
   .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 48px}
 
   /* top */
-  .hero{padding:20px 0 16px;max-width:720px}
+  .hero{padding:14px 0 16px;max-width:720px}
   h1{font-size:clamp(40px,11vw,68px);line-height:.98;font-weight:800;letter-spacing:-.03em}
   h1 .grad{background:linear-gradient(90deg,var(--purple),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
   .lede{font-size:18px;text-wrap:balance;line-height:1.45;margin-top:10px}
   .objective{margin-top:12px;padding:11px 14px;border-radius:14px;background:#ece7fb;font-size:16px}
   .objective strong{color:var(--purple-deep)}
+
+  .lang{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#fff;border:1.5px solid var(--line);margin-bottom:12px}
+  .lang button{appearance:none;border:0;background:none;min-height:44px;padding:8px 18px;border-radius:999px;font:600 16px/1.2 var(--body);color:var(--ink);cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .lang button:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
 
   /* page grid */
   .grid{display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
@@ -211,6 +216,7 @@ a.fold-next .arrow{flex:none;width:34px;height:34px;border-radius:50%;background
 
 <main class="wrap" id="ss-main">
 <div class="hero">
+  <div class="lang" role="group" aria-label="Language / Wika"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="fil" lang="fil" aria-pressed="false">Filipino</button></div>
   <h1>SPIN THE <span class="grad">WHEEL</span></h1>
   <p class="lede">You add names. The wheel picks one.</p>
   <p class="objective"><strong>By the end:</strong> you'll have a random pick and a picture of it, ready to post.</p>
@@ -261,7 +267,7 @@ a.fold-next .arrow{flex:none;width:34px;height:34px;border-radius:50%;background
         <button type="button" class="mini" id="clear">Clear</button>
       </div>
       <p class="count" id="count" role="status"></p>
-      <p class="hint" id="namesHint">Type them or paste a list. Want to give someone an extra chance? Put their name in twice.</p>
+      <p class="hint" id="namesHint">Type them, or copy a whole list and paste it here. Long lists are fine. Want to give someone an extra chance? Put their name in twice.</p>
     </div>
     <div class="fold-next-wrap"><a class="fold-next" data-fold-next="" href="#step-2"><span><small>Next · 2</small><b>Make it yours</b></span><span aria-hidden="true" class="arrow">→</span></a></div>
   </div>
@@ -312,7 +318,7 @@ a.fold-next .arrow{flex:none;width:34px;height:34px;border-radius:50%;background
     <p class="empty" id="noPicks">Nothing yet. Spin the wheel and every result shows up here, with a picture you can post.</p>
     <ul class="list" id="picks"></ul>
     <div class="row" id="pickActs" hidden>
-      <button type="button" class="mini" id="copyAll">Copy the whole list</button>
+      <button type="button" class="mini" id="copyAll" data-label="Copy the whole list">Copy the whole list</button>
       <button type="button" class="mini" id="putBack" hidden>Put winners back on the wheel</button>
       <button type="button" class="mini" id="clearPicks">Clear results</button>
     </div>
@@ -326,7 +332,7 @@ a.fold-next .arrow{flex:none;width:34px;height:34px;border-radius:50%;background
     <p class="fold-lede">The wheel you're working on is still here when you come back on this device. Save a copy when you want to keep more than one.</p>
     <div class="field"><label for="saveName">Name this wheel</label>
       <input type="text" id="saveName" maxlength="50" autocomplete="off" placeholder="Friday giveaway"/>
-      <div class="stage-btns" style="justify-content:flex-start"><button type="button" class="btn btn-main" id="saveBtn">Save Wheel</button><button type="button" class="btn" id="linkBtn" data-site-only="">Copy Wheel Link</button></div>
+      <div class="stage-btns" style="justify-content:flex-start"><button type="button" class="btn btn-main" id="saveBtn">Save Wheel</button><button type="button" class="btn" id="linkBtn" data-label="Copy Wheel Link" data-site-only="">Copy Wheel Link</button></div>
       <p class="hint" data-site-only="">The link opens this same wheel on another phone or computer. Anyone with the link can see the names on it.</p>
     </div>
     <ul class="list field" id="saved"></ul>
@@ -380,7 +386,7 @@ a.fold-next .arrow{flex:none;width:34px;height:34px;border-radius:50%;background
         <button type="button" class="btn" id="saveImg">Save the Picture</button>
       </div>
       <div class="field"><label for="post">Words for your post</label><textarea id="post"></textarea></div>
-      <div class="stack" style="margin-top:10px"><button type="button" class="btn" id="copyPost">Copy the Words</button></div>
+      <div class="stack" style="margin-top:10px"><button type="button" class="btn" id="copyPost" data-label="Copy the Words">Copy the Words</button></div>
       <p class="hint">Some apps only take the picture. Copy the words first, then paste them in.</p>
       <div class="stack"><button type="button" class="btn" id="shareDone">Done</button></div>
     </div>
@@ -426,6 +432,239 @@ function fresh(){
 var cur = fresh(), saved = [], picks = [], photoImg = null, logoImg = null;
 var start = window.SS_WHEEL_START || null;
 
+/* ---------- English and Filipino ----------
+   The page is written in English. Each English line is a key here, with its Filipino next to it.
+   Change an English line on the page and its key has to change too, or that line stays in English. */
+var FIL = {
+  "SPIN THE <span class=\"grad\">WHEEL</span>": "I-SPIN ANG <span class=\"grad\">WHEEL</span>",
+  "You add names. The wheel picks one.": "Ilagay ang mga pangalan. Ang wheel ang pipili.",
+  "<strong>By the end:</strong> you'll have a random pick and a picture of it, ready to post.": "<strong>Pagkatapos nito:</strong> may random na napili ka na at picture na puwedeng i-post.",
+  "The wheel": "Ang wheel",
+  "Exit": "Isara",
+  "Big Screen": "Big Screen",
+  "Spin": "I-spin",
+  "Spinning": "Umiikot",
+  "<b>How this works:</b> add names, spin, share. Tap a section to open it.": "<b>Paano ito gamitin:</b> maglagay ng mga pangalan, i-spin, i-share. I-tap ang isang bahagi para buksan ito.",
+  "Open all": "Buksan lahat",
+  "Close all": "Isara lahat",
+  "These are sample names. ": "Halimbawa lang ang mga pangalang ito. ",
+  "Add yours": "Ilagay ang sa iyo",
+  "Start here": "Magsimula rito",
+  "Add your names": "Ilagay ang mga pangalan",
+  "What's the wheel for?": "Para saan ang wheel?",
+  "What are you giving away?": "Ano ang ipamimigay mo?",
+  "elliptical": "elliptical",
+  "This writes the words on your wheel and your result for you.": "Ito na ang magsusulat ng mga salita sa wheel at sa resulta mo.",
+  "Names, one per line": "Mga pangalan, isa bawat linya",
+  "Ideas, one per line": "Mga ideya, isa bawat linya",
+  "Tasks, one per line": "Mga gawain, isa bawat linya",
+  "Answers, one per line": "Mga sagot, isa bawat linya",
+  "Shuffle": "I-shuffle",
+  "A to Z": "A hanggang Z",
+  "Remove repeats": "Alisin ang mga doble",
+  "Clear": "Burahin lahat",
+  "Type them, or copy a whole list and paste it here. Long lists are fine. Want to give someone an extra chance? Put their name in twice.": "I-type ang mga ito, o kopyahin ang buong listahan at i-paste rito. Puwede kahit mahaba. Gusto mong bigyan ng dagdag na tsansa ang isang tao? Ilagay nang dalawang beses ang pangalan niya.",
+  "Next": "Susunod",
+  "Next · 2": "Susunod · 2",
+  "Next · 3": "Susunod · 3",
+  "Next · 5": "Susunod · 5",
+  "Make it yours": "I-customize",
+  "Words, colors, photo": "Mga salita, kulay, litrato",
+  "Words above the wheel": "Mga salita sa itaas ng wheel",
+  "Words before the winner's name": "Mga salita bago ang pangalan ng panalo",
+  "Reads like: {t}": "Ganito ang basa: {t}",
+  "Colors": "Mga kulay",
+  "Your colors": "Sarili mong kulay",
+  "Color {n}": "Kulay {n}",
+  "Middle of the wheel": "Gitna ng wheel",
+  "Studio logo": "Logo ng Studio",
+  "Gift": "Regalo",
+  "Star": "Bituin",
+  "My photo": "Litrato ko",
+  "My photo (tap to change)": "Litrato ko (i-tap para palitan)",
+  "A photo of what you're giving away works well here. It stays on your device.": "Bagay rito ang litrato ng ipamimigay mo. Mananatili ito sa device mo.",
+  "Set up the spin": "Ayusin ang spin",
+  "Speed, sound, more than one winner": "Bilis, tunog, higit sa isang panalo",
+  "How long should it spin?": "Gaano katagal iikot?",
+  "Skip the spin": "Walang ikot",
+  "Quick": "Mabilis",
+  "Normal": "Normal",
+  "Long suspense": "Matagal, may suspense",
+  "Sound": "Tunog",
+  "Clicks as it spins, a chime at the end.": "May click habang umiikot, may chime sa dulo.",
+  "Confetti": "Confetti",
+  "For the winner.": "Para sa panalo.",
+  "Take the winner off after each spin": "Alisin ang panalo pagkatapos ng bawat spin",
+  "Picking more than one? Turn this on so nobody gets picked twice.": "Higit sa isa ang pipiliin? I-on ito para walang mapipili nang dalawang beses.",
+  "Want people to watch it happen?": "Gusto mong mapanood ito ng iba?",
+  "Tap <b>Big Screen</b> under the wheel. Everything else disappears.": "I-tap ang <b>Big Screen</b> sa ilalim ng wheel. Mawawala muna ang lahat ng iba pa.",
+  "Start your phone's screen recording, or share your screen on LIVE.": "Simulan ang screen recording ng phone mo, o i-share ang screen mo sa LIVE.",
+  "Tap <b>Spin</b>. Post the recording with your result.": "I-tap ang <b>I-spin</b>. I-post ang recording kasama ng resulta mo.",
+  "Go to the wheel and spin": "Pumunta sa wheel at i-spin",
+  "Share your results": "I-share ang mga resulta",
+  "Picture + words to post": "Picture + mga salitang ipo-post",
+  "Nothing yet. Spin the wheel and every result shows up here, with a picture you can post.": "Wala pa. I-spin ang wheel at lalabas dito ang bawat resulta, may kasamang picture na puwede mong i-post.",
+  "Copy the whole list": "Kopyahin ang buong listahan",
+  "Put winners back on the wheel": "Ibalik ang mga panalo sa wheel",
+  "Clear results": "Burahin ang mga resulta",
+  "Share": "I-share",
+  "Share the result: {t}": "I-share ang resulta: {t}",
+  "Save it for next time": "I-save para sa susunod",
+  "Use it again": "Gamitin ulit",
+  "The wheel you're working on is still here when you come back on this device. Save a copy when you want to keep more than one.": "Nandito pa rin ang wheel mo pagbalik mo sa device na ito. Mag-save ng kopya kung gusto mong magtago ng higit sa isa.",
+  "Name this wheel": "Pangalanan ang wheel na ito",
+  "Friday giveaway": "Giveaway sa Biyernes",
+  "Save Wheel": "I-save ang Wheel",
+  "Copy Wheel Link": "Kopyahin ang Link",
+  "The link opens this same wheel on another phone or computer. Anyone with the link can see the names on it.": "Bubuksan ng link ang wheel na ito sa ibang phone o computer. Makikita ng kahit sinong may link ang mga pangalan.",
+  "Open": "Buksan",
+  "Delete": "Burahin",
+  "Open {t}": "Buksan ang {t}",
+  "Delete {t}": "Burahin ang {t}",
+  "My wheel": "Wheel ko",
+  "If someone asks": "Kung may magtanong",
+  "Is it fair?": "Patas ba ito?",
+  "<b>Every line gets the same size slice</b> and the same chance.": "<b>Pare-pareho ang laki ng hati ng bawat linya</b> at pare-pareho ang tsansa.",
+  "<b>The pick is random.</b> When you tap Spin, your phone or computer picks a line with the same kind of random numbers it uses for security. The spin then lands on that pick.": "<b>Random ang pagpili.</b> Kapag nag-tap ka ng I-spin, pipili ang phone o computer mo ng isang linya gamit ang parehong uri ng random na numero na ginagamit nito para sa security. Doon titigil ang wheel.",
+  "<b>Nobody can peek or steer it.</b> There's no setting that favors a name. The only way to get a better chance is to be on the list more than once.": "<b>Walang makakasilip o makakakontrol nito.</b> Walang setting na pumapabor sa isang pangalan. Lumalaki lang ang tsansa kung higit sa isang beses kang nasa listahan.",
+  "<b>Your names stay with you.</b> They're saved on this device and never sent to Sheva Studio.": "<b>Sa iyo lang ang mga pangalan.</b> Naka-save ang mga ito sa device na ito at hindi kailanman ipinapadala sa Sheva Studio.",
+  "What We Covered": "Mga Natutunan Natin",
+  "Names go in one per line. Each line is one slice.": "Isang pangalan bawat linya. Isang hati ng wheel ang bawat linya.",
+  "Every result comes with a picture and a post you can edit.": "May kasamang picture at post na puwede mong i-edit ang bawat resulta.",
+  "Big Screen is for LIVEs and screen recordings.": "Para sa mga LIVE at screen recording ang Big Screen.",
+  "<b>Next step:</b> add your names, tap Spin, then tap Share the Result.": "<b>Susunod na hakbang:</b> ilagay ang mga pangalan, i-tap ang I-spin, tapos i-tap ang I-share ang Resulta.",
+  "Share the Result": "I-share ang Resulta",
+  "Take Them Off and Spin Again": "Alisin Siya at Mag-spin Ulit",
+  "Take It Off and Spin Again": "Alisin Ito at Mag-spin Ulit",
+  "Spin Again": "Mag-spin Ulit",
+  "Done": "Tapos Na",
+  "Your result, ready to post": "Handa nang i-post ang resulta mo",
+  "Picture options": "Mga pagpipilian sa picture",
+  "Post size": "Pang-post",
+  "Story size": "Pang-story",
+  "Show the wheel": "Ipakita ang wheel",
+  "Show website name": "Ipakita ang website",
+  "Share the Picture": "I-share ang Picture",
+  "Save the Picture": "I-save ang Picture",
+  "Words for your post": "Mga salita para sa post mo",
+  "Copy the Words": "Kopyahin ang mga Salita",
+  "Copied": "Nakopya na",
+  "Some apps only take the picture. Copy the words first, then paste them in.": "May mga app na picture lang ang tinatanggap. Kopyahin muna ang mga salita, tapos i-paste.",
+  "Picked at random from {c}": "Random na pinili mula sa {c}",
+  "Result picture. {title} {line} {name}. Picked at random from {c}.": "Picture ng resulta. {title} {line} {name}. Random na pinili mula sa {c}.",
+  "message me and we'll set up a pickup time. Thank you to everyone who asked.": "i-message mo ako para mapag-usapan natin kung kailan mo makukuha. Salamat sa lahat ng sumali.",
+  "message me to claim it. Thank you to everyone who entered.": "i-message mo ako para makuha ang premyo mo. Salamat sa lahat ng sumali.",
+  "Wheel with {c}": "Wheel na may {c}",
+  "Wheel": "Wheel",
+  "Add at least two {w} to spin.": "Maglagay ng dalawa o higit pang {w1} para makapag-spin.",
+  "One {w1} so far. Add one more to spin.": "Isang {w1} pa lang. Magdagdag ng isa pa para makapag-spin.",
+  "{c} on the wheel. Each line has a 1 in {n} chance.": "{c} sa wheel. 1 sa {n} ang tsansa ng bawat linya.",
+  "{c} on the wheel": "{c} sa wheel",
+  "One is a repeat.": "May isang doble.",
+  "{n} are repeats.": "May {n} na doble.",
+  "The list is too long to print on the wheel, but everyone is on it.": "Masyadong mahaba ang listahan para maipakita sa wheel, pero kasama ang lahat.",
+  "Add at least two to spin.": "Maglagay ng dalawa o higit pa para makapag-spin.",
+  "That didn't open. Tap Save the Picture instead.": "Hindi ito nabuksan. I-tap na lang ang I-save ang Picture.",
+  "Saved. Look in your downloads.": "Na-save na. Tingnan sa downloads mo.",
+  "Your browser blocked the button. The words are highlighted: press on them, then tap Copy.": "Hinarang ng browser mo ang button. Naka-highlight na ang mga salita: pindutin ang mga ito, tapos i-tap ang Copy.",
+  "Words to copy": "Mga salitang kokopyahin",
+  "Copied. Paste it with your picture.": "Nakopya na. I-paste ito kasama ng picture mo.",
+  "List copied.": "Nakopya na ang listahan.",
+  "Link copied.": "Nakopya na ang link.",
+  "Results cleared.": "Nabura na ang mga resulta.",
+  "Everyone is back on the wheel.": "Nasa wheel na ulit ang lahat.",
+  "Wheel switched.": "Napalitan na ang wheel.",
+  "Undo": "I-undo",
+  "Opened {t}.": "Binuksan ang {t}.",
+  "Deleted.": "Nabura na.",
+  "{c} added.": "Naidagdag ang {c}.",
+  "Repeats removed.": "Inalis na ang mga doble.",
+  "Cleared.": "Nabura na.",
+  "Photo added to the wheel.": "Nasa wheel na ang litrato.",
+  "That photo wouldn't open. Try another one.": "Hindi mabuksan ang litratong iyon. Sumubok ng iba.",
+  "Saved over {t}.": "Pinalitan ang naka-save na {t}.",
+  "Saved as {t}.": "Na-save bilang {t}.",
+  "This list is too long for a link. Save it on this device instead.": "Masyadong mahaba ang listahan para sa link. I-save na lang ito sa device na ito.",
+  "That wheel link didn't open. Here's a fresh one.": "Hindi nabuksan ang link ng wheel. Heto ang bago.",
+  "Opened the wheel from your link.": "Binuksan ang wheel mula sa link mo.",
+  "Give something away": "Mamigay ng gamit",
+  "Run a giveaway": "Magpa-giveaway",
+  "Pick who goes first": "Piliin kung sino ang mauuna",
+  "Pick what to film": "Piliin ang ivi-video",
+  "Pick a task": "Pumili ng gagawin",
+  "Yes or no": "Oo o hindi",
+  "Who gets it?": "Kanino ito mapupunta?",
+  "It goes to": "Mapupunta ito kay",
+  "Who gets the {i}?": "Kanino mapupunta ang {i}?",
+  "The {i} goes to": "Mapupunta ang {i} kay",
+  "The {i} go to": "Mapupunta ang {i} kay",
+  "Who's the winner?": "Sino ang panalo?",
+  "The winner is": "Ang panalo ay si",
+  "Who wins the {i}?": "Sino ang mananalo ng {i}?",
+  "Who's up first?": "Sino ang mauuna?",
+  "Up first": "Mauuna si",
+  "What am I filming today?": "Ano ang ivi-video ko ngayon?",
+  "You're filming": "Ang ivi-video mo:",
+  "42 tabs open. Which one first?": "42 tabs ang bukas. Alin ang uunahin?",
+  "Start with": "Unahin mo:",
+  "Should I?": "Itutuloy ko ba?",
+  "The wheel says": "Sabi ng wheel:",
+  "Day in my life": "Isang araw sa buhay ko",
+  "Before and after": "Before and after",
+  "Answer a comment": "Sagot sa isang comment",
+  "Behind the scenes": "Behind the scenes",
+  "A hot take": "Hot take ko",
+  "Teach one thing": "Isang tip na alam ko",
+  "What's in my bag": "Laman ng bag ko",
+  "A flop, explained": "Video kong nag-flop",
+  "Answer that one text": "Sagutin ang text na iyon",
+  "Fold the laundry": "Magtupi ng labada",
+  "Pay the bill": "Magbayad ng bill",
+  "Book the appointment": "Magpa-appointment",
+  "Ten-minute tidy": "Sampung minutong ligpit",
+  "Drink some water": "Uminom ng tubig",
+  "Close one tab": "Magsara ng isang tab",
+  "Yes": "Oo",
+  "No": "Hindi"
+};
+var lang = 'en', langSet = '';
+var SAMPLE_FIL = ['Ana','Paolo','Grace','Miguel','Liza','Carlo','Joy','Marco'];
+var NOUN_FIL = {name:'pangalan', idea:'ideya', task:'gawain', answer:'sagot'};
+function trIn(l, s, v){ var t = (l === 'fil' && FIL[s]) || s; return v ? t.replace(/\{(\w+)\}/g, function(m, k){ return v[k] === undefined ? m : v[k]; }) : t; }
+function tr(s, v){ return trIn(lang, s, v); }
+/* The words that a starting point writes by itself, in either language */
+function auto(preset, item, l){
+  var p = PRESETS[preset], it = String(item || '').trim().replace(/^(an?|the|my|our|ang|mga)\s+/i,'');
+  if(!p.item || !it) return {title:trIn(l, p.title), line:trIn(l, p.line)};
+  return {title:trIn(l, preset === 'gift' ? 'Who gets the {i}?' : 'Who wins the {i}?', {i:it}), line:trIn(l, /[^s']s$/i.test(it) ? 'The {i} go to' : 'The {i} goes to', {i:it})};
+}
+function starter(preset, l){ var p = PRESETS[preset]; return (p.list ? p.list.map(function(x){ return trIn(l, x); }) : (l === 'fil' ? SAMPLE_FIL : SAMPLE)).join('\n'); }
+/* Switches words the page wrote. Words the person typed are never touched. */
+function relang(w){
+  var from = lang === 'fil' ? 'en' : 'fil', a = auto(w.preset, w.item, from), b = auto(w.preset, w.item, lang);
+  if(w.title === a.title) w.title = b.title; if(w.line === a.line) w.line = b.line;
+  if(w.sample && w.text === starter(w.preset, from)) w.text = starter(w.preset, lang);
+}
+/* An earlier result shows in the language that is on now, unless its words were typed by hand */
+function view(p){
+  var from = p.lang || 'en'; if(from === lang || !p.preset || !PRESETS[p.preset]) return p;
+  var a = auto(p.preset, p.item, from), b = auto(p.preset, p.item, lang);
+  return a.title === p.title && a.line === p.line ? Object.assign({}, p, b, {lang:lang}) : p;
+}
+var fixed = [];
+function collect(root){
+  Array.prototype.forEach.call(root.querySelectorAll('*'), function(el){
+    ['placeholder','aria-label'].forEach(function(a){ var v = el.getAttribute(a); if(v && FIL[v]) fixed.push({el:el, a:a, en:v}); });
+    var h = el.innerHTML.replace(/\s+/g,' ').trim(); if(h && FIL[h] && !el.closest('svg')) fixed.push({el:el, html:!!el.children.length, en:h});
+  });
+}
+function setLang(l){
+  lang = l; $('ss-main').lang = dlg.lang = $('toast').lang = l;
+  Array.prototype.forEach.call(document.querySelectorAll('.lang button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false'); });
+  /* The hidden joiner keeps words like "i-post" on one line */
+  fixed.forEach(function(x){ var t = tr(x.en); if(x.a){ x.el.setAttribute(x.a, t); return; } if(l === 'fil') t = t.replace(/([A-Za-z])-(?=[a-z])/g, '$1-⁠'); if(x.html) x.el.innerHTML = t; else x.el.textContent = t; });
+}
+
 /* ---------- keeping it on this device ---------- */
 function clean(o){
   var b = fresh(), k;
@@ -444,14 +683,14 @@ function clean(o){
   return b;
 }
 function persist(){
-  try{ localStorage.setItem(KEY, JSON.stringify({cur:cur, saved:saved, picks:picks})); }
-  catch(e){ try{ picks.forEach(function(p){ delete p.names; }); localStorage.setItem(KEY, JSON.stringify({cur:cur, saved:saved, picks:picks})); }catch(e2){} }
+  try{ localStorage.setItem(KEY, JSON.stringify({cur:cur, saved:saved, picks:picks, lang:langSet})); }
+  catch(e){ try{ picks.forEach(function(p){ delete p.names; }); localStorage.setItem(KEY, JSON.stringify({cur:cur, saved:saved, picks:picks, lang:langSet})); }catch(e2){} }
 }
 function load(){
   try{
     var d = JSON.parse(localStorage.getItem(KEY) || 'null');
     if(d){
-      cur = clean(d.cur);
+      cur = clean(d.cur); if(d.lang === 'en' || d.lang === 'fil') langSet = d.lang;
       saved = (Array.isArray(d.saved) ? d.saved : []).filter(function(s){ return s && s.w; }).map(function(s){ return {name:String(s.name), w:clean(s.w)}; });
       picks = (Array.isArray(d.picks) ? d.picks : []).filter(function(p){ return p && p.name && p.look; });
       return true;
@@ -461,11 +700,17 @@ function load(){
 }
 
 /* ---------- the list ---------- */
+/* Copied lists bring extras along: numbers, bullets, hidden characters. "1. Ana", "2) Ben", "3 - Cy" and "• Di" become just the name. */
+function tidy(s){
+  s = s.replace(/[\u200b\u200e\u200f\u202a-\u202e\u2060\ufeff]/g,'').trim();
+  if(/^\d{1,4}[.)]$/.test(s)) return '';
+  return s.replace(/^(?:\d{1,4}\s*[.)]\s*(?=\D)|\d{1,4}\s+[-–]\s+|[-*•●▪·]\s+)/,'').trim();
+}
 function lines(){
-  return cur.text.split(/\r?\n/).map(function(s){ return s.replace(/^\s*(?:\d+[.)]\s+|[-*•]\s+)/,'').trim(); }).filter(Boolean).slice(0,2000);
+  return cur.text.split(/\r?\n/).map(tidy).filter(Boolean).slice(0,2000);
 }
 function repeats(l){ var seen = {}, n = 0; l.forEach(function(x){ var k = 'k' + x.toLowerCase(); if(seen[k]) n++; seen[k] = 1; }); return n; }
-function noun(n, w){ w = w || PRESETS[cur.preset].noun; return n + ' ' + w + (n === 1 ? '' : 's'); }
+function noun(n, w, l){ w = w || PRESETS[cur.preset].noun; l = l || lang; return n + ' ' + (l === 'fil' ? NOUN_FIL[w] || w : w + (n === 1 ? '' : 's')); }
 
 /* Fair pick: the browser's security-grade random numbers, with leftovers thrown away so no line is favored */
 function randInt(n){
@@ -533,7 +778,7 @@ function drawWheel(ctx, cx, cy, R, list, lk, rot, win, minFs){
     ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2, R*.02); ctx.strokeStyle = '#fff'; ctx.stroke();
     ctx.lineWidth = Math.max(1, R*.009); ctx.strokeStyle = lk.rim; ctx.stroke();
   }
-  var outer = r - R*.05, inner = R*.27, room = outer - inner, base = Math.min(R*.115, a*outer*.62);
+  var outer = r - R*.05, inner = R*.27, room = outer - inner, base = Math.min(R*.115, a*outer*(n > 24 ? .76 : .62));
   if(n && base >= minFs){
     ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     for(i=0;i<n;i++){
@@ -610,20 +855,21 @@ function refresh(){
   list = lines(); if(!spinning) winIdx = -1;
   var shown = paint(), n = list.length, rep = repeats(list), p = PRESETS[cur.preset], c;
   $('stageTitle').textContent = cur.title || ' ';
-  wheel.setAttribute('aria-label', 'Wheel with ' + noun(n) + (n && n <= 40 ? ': ' + list.join(', ') : ''));
+  wheel.setAttribute('aria-label', tr('Wheel with {c}', {c:noun(n)}) + (n && n <= 40 ? ': ' + list.join(', ') : ''));
   $('spinBtn').disabled = n < 2 || spinning;
-  if(!n) c = 'Add at least two ' + p.noun + 's to spin.';
-  else if(n === 1) c = 'One ' + p.noun + ' so far. Add one more to spin.';
-  else c = noun(n) + ' on the wheel. Each line has a 1 in ' + n + ' chance.';
-  if(rep) c += ' ' + (rep === 1 ? 'One is a repeat.' : rep + ' are repeats.');
-  if(!shown) c += ' The list is too long to print on the wheel, but everyone is on it.';
+  var one = lang === 'fil' ? NOUN_FIL[p.noun] : p.noun;
+  if(!n) c = tr('Add at least two {w} to spin.', {w:p.noun + 's', w1:one});
+  else if(n === 1) c = tr('One {w1} so far. Add one more to spin.', {w1:one});
+  else c = tr('{c} on the wheel. Each line has a 1 in {n} chance.', {c:noun(n), n:n});
+  if(rep) c += ' ' + (rep === 1 ? tr('One is a repeat.') : tr('{n} are repeats.', {n:rep}));
+  if(!shown) c += ' ' + tr('The list is too long to print on the wheel, but everyone is on it.');
   $('count').textContent = c;
   $('dedupe').hidden = !rep;
   var note = $('stageNote'); note.textContent = '';
   if(cur.sample && !p.list){
-    note.appendChild(document.createTextNode('These are sample names. '));
-    var a = document.createElement('a'); a.href = '#step-1'; a.setAttribute('data-names',''); a.textContent = 'Add yours'; note.appendChild(a);
-  } else note.textContent = n > 1 ? noun(n) + ' on the wheel' : c;
+    note.appendChild(document.createTextNode(tr('These are sample names. ')));
+    var a = document.createElement('a'); a.href = '#step-1'; a.setAttribute('data-names',''); a.textContent = tr('Add yours'); note.appendChild(a);
+  } else note.textContent = n > 1 ? tr('{c} on the wheel', {c:noun(n)}) : c;
   if(!spinning) $('now').textContent = '';
 }
 
@@ -646,14 +892,14 @@ function spin(){
   if(spinning) return;
   if(pendingRemove !== null) dropWinner();
   list = lines(); var n = list.length;
-  if(n < 2){ say('Add at least two to spin.'); return; }
+  if(n < 2){ say(tr('Add at least two to spin.')); return; }
   audio();
   var w = randInt(n), a = TAU/n, inside = .12 + .76*(randInt(10000)/10000);
   var from = rot % TAU, target = -(w + inside)*a, dur = cur.len*1000, turns = {0:0,4:5,7:8,12:12}[cur.len];
   var delta = (target - from) % TAU; if(delta < 0) delta += TAU; delta += turns*TAU;
   winIdx = -1; paint();
   if(!dur){ setRot(target); land(w); return; }
-  spinning = true; $('spinBtn').disabled = true; $('spinBtn').textContent = 'Spinning';
+  spinning = true; $('spinBtn').disabled = true; $('spinBtn').textContent = tr('Spinning');
   var t0 = null, last = -1, lastTick = 0, flick = 0;
   function frame(t){
     if(t0 === null) t0 = t;
@@ -670,10 +916,10 @@ function spin(){
 var pendingRemove = null, active = null;
 function land(w){
   winIdx = w; spinning = false; paint();
-  $('spinBtn').disabled = false; $('spinBtn').textContent = 'Spin'; $('now').textContent = list[w];
+  $('spinBtn').disabled = false; $('spinBtn').textContent = tr('Spin'); $('now').textContent = list[w];
   chime();
   var total = picks.reduce(function(s,p){ return s + (p.names ? p.names.length : 0); }, 0);
-  var p = {name:list[w], n:list.length, noun:PRESETS[cur.preset].noun, title:cur.title, line:cur.line, ask:PRESETS[cur.preset].ask || '', time:Date.now(), rot:rot, idx:w, look:look(), center:cur.center};
+  var p = {name:list[w], n:list.length, noun:PRESETS[cur.preset].noun, title:cur.title, line:cur.line, ask:PRESETS[cur.preset].ask || '', time:Date.now(), rot:rot, idx:w, look:look(), center:cur.center, preset:cur.preset, item:cur.item, lang:lang};
   if(list.length <= 400 && total < 6000) p.names = list.slice();
   picks.unshift(p); picks = picks.slice(0,50);
   if(cur.remove) pendingRemove = w;
@@ -687,12 +933,12 @@ function dropWinner(){
 
 /* ---------- winner window ---------- */
 var dlg = $('win');
-function when(t){ return new Date(t).toLocaleString('en-US', {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'}); }
+function when(t, l){ return new Date(t).toLocaleString((l || lang) === 'fil' ? 'fil-PH' : 'en-US', {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'}); }
 function openWin(p){
-  active = p; $('winView').hidden = false; $('shareView').hidden = true;
+  p = view(p); active = p; $('winView').hidden = false; $('shareView').hidden = true;
   $('winLine').textContent = p.line; $('winName').textContent = p.name; $('winName').className = Array.from(p.name).length > 16 ? 'long' : '';
-  $('winMeta').textContent = 'Picked at random from ' + noun(p.n, p.noun) + ' · ' + when(p.time);
-  $('again').textContent = cur.remove ? 'Spin Again' : (p.noun === 'name' ? 'Take Them Off and Spin Again' : 'Take It Off and Spin Again');
+  $('winMeta').textContent = trIn(p.lang, 'Picked at random from {c}', {c:noun(p.n, p.noun, p.lang)}) + ' · ' + when(p.time, p.lang);
+  $('again').textContent = tr(cur.remove ? 'Spin Again' : (p.noun === 'name' ? 'Take Them Off and Spin Again' : 'Take It Off and Spin Again'));
   $('again').hidden = p.n < 3;
   if(!dlg.open) dlg.showModal();
   $('winName').focus();
@@ -737,7 +983,7 @@ function picture(p){
   x.fillStyle = showWheel ? '#FAF8FC' : dark; x.fillRect(0,0,W,H);
   x.save(); x.lineWidth = 5; x.strokeStyle = showWheel ? lk.c[0] : lk.stud; x.globalAlpha = showWheel ? .13 : .22;
   [[70,H*.3,150],[1040,H*.16,190],[1010,H*.66,130],[40,H*.74,200],[560,H*.985,170]].forEach(function(h){ hexPath(x,h[0],h[1],h[2]); x.stroke(); }); x.restore();
-  var meta = 'Picked at random from ' + noun(p.n, p.noun), stamp = when(p.time);
+  var L = p.lang || 'en', meta = trIn(L, 'Picked at random from {c}', {c:noun(p.n, p.noun, L)}), stamp = when(p.time, L);
   if(showWheel){
     x.fillStyle = '#1E1830'; var tf = fit(x, p.title, 800, HEAD, W-130, 2, 92, 46); x.font = '800 ' + tf.s + 'px ' + HEAD; var th = put(x, tf, W/2, top, 1.05);
     var nf = fit(x, p.name, 800, HEAD, W-200, 2, 128, 50), lf = fit(x, p.line, 600, BODY, W-200, 2, 44, 28);
@@ -763,8 +1009,8 @@ function picture(p){
 }
 function postText(p){
   var t = p.line + ' ' + p.name + (/[.!?]$/.test(p.name) ? '' : '!');
-  t += '\n\nPicked at random from ' + noun(p.n, p.noun) + '.';
-  if(p.ask) t += ' ' + p.name + ', ' + p.ask;
+  var L = p.lang || 'en'; t += '\n\n' + trIn(L, 'Picked at random from {c}', {c:noun(p.n, p.noun, L)}) + '.';
+  if(p.ask) t += ' ' + p.name + ', ' + trIn(L, p.ask);
   return t;
 }
 var blob = null, shotUrl = '';
@@ -774,32 +1020,32 @@ function makeShot(){
   picture(me).toBlob(function(b){
     if(me !== active || !b) return;
     blob = b; if(shotUrl) URL.revokeObjectURL(shotUrl); shotUrl = URL.createObjectURL(b); $('shot').src = shotUrl;
-    $('shot').alt = 'Result picture. ' + me.title + ' ' + me.line + ' ' + me.name + '. Picked at random from ' + noun(me.n, me.noun) + '.';
+    $('shot').alt = tr('Result picture. {title} {line} {name}. Picked at random from {c}.', {title:me.title, line:me.line, name:me.name, c:noun(me.n, me.noun)});
     var can = false; try{ can = !!(navigator.canShare && navigator.canShare({files:[new File([b], 'result.png', {type:'image/png'})]})); }catch(e){}
     $('shareBtn').hidden = !can; $('saveImg').classList.toggle('btn-main', !can); $('shareBtn').disabled = $('saveImg').disabled = false;
   }, 'image/png');
 }
 function openShare(p){
-  active = p; stopConfetti(); $('winView').hidden = true; $('shareView').hidden = false;
+  p = view(p); active = p; stopConfetti(); $('winView').hidden = true; $('shareView').hidden = false;
   if(!dlg.open) dlg.showModal();
   $('post').value = postText(p); if($('copyPost')._help){ $('copyPost')._help.remove(); $('copyPost')._help = null; } drawShapes(); makeShot(); $('shareHead').focus(); document.querySelector('.dlg-scroll').scrollTop = 0;
 }
 function drawShapes(){
   var box = $('shapes'); box.textContent = '';
-  chip(box, 'Post size', cur.shape === 'feed', function(){ cur.shape = 'feed'; upd(); });
-  chip(box, 'Story size', cur.shape === 'story', function(){ cur.shape = 'story'; upd(); });
-  if(active.names) chip(box, 'Show the wheel', cur.wheelOn, function(){ cur.wheelOn = !cur.wheelOn; upd(); });
-  chip(box, 'Show website name', cur.brand, function(){ cur.brand = !cur.brand; upd(); });
+  chip(box, tr('Post size'), cur.shape === 'feed', function(){ cur.shape = 'feed'; upd(); });
+  chip(box, tr('Story size'), cur.shape === 'story', function(){ cur.shape = 'story'; upd(); });
+  if(active.names) chip(box, tr('Show the wheel'), cur.wheelOn, function(){ cur.wheelOn = !cur.wheelOn; upd(); });
+  chip(box, tr('Show website name'), cur.brand, function(){ cur.brand = !cur.brand; upd(); });
   function upd(){ persist(); drawShapes(); makeShot(); }
 }
 function chip(box, label, on, fn){ var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.onclick = function(){ var i = Array.prototype.indexOf.call(box.children, b); fn(); if(box.children[i]) box.children[i].focus(); }; box.appendChild(b); return b; }
 $('shareBtn').onclick = function(){
   if(!blob) return;
-  navigator.share({files:[new File([blob], fileName(), {type:'image/png'})], text:$('post').value}).catch(function(e){ if(e && e.name !== 'AbortError') say("That didn't open. Tap Save the Picture instead."); });
+  navigator.share({files:[new File([blob], fileName(), {type:'image/png'})], text:$('post').value}).catch(function(e){ if(e && e.name !== 'AbortError') say(tr("That didn't open. Tap Save the Picture instead.")); });
 };
 function saveBlob(b, name){
   var a = document.createElement('a'), u = URL.createObjectURL(b); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(u); }, 20000); say('Saved. Look in your downloads.');
+  setTimeout(function(){ URL.revokeObjectURL(u); }, 20000); say(tr('Saved. Look in your downloads.'));
 }
 $('saveImg').onclick = function(){ if(blob) saveBlob(blob, fileName()); };
 /* Copies two ways inside the same tap, because some phones and in-app browsers block one or the other.
@@ -813,13 +1059,12 @@ function copyNow(t){
   document.removeEventListener('copy', put, true); try{ sel.removeAllRanges(); }catch(e){} s.remove(); return hit;
 }
 function copy(t, ok, btn, box){
-  var first = copyNow(t), label = btn.getAttribute('data-label') || btn.textContent, help = btn._help;
-  btn.setAttribute('data-label', label); if(help){ help.remove(); btn._help = null; }
-  function yes(){ say(ok); btn.textContent = 'Copied'; clearTimeout(btn._t); btn._t = setTimeout(function(){ btn.textContent = label; }, 2500); }
+  var first = copyNow(t), label = btn.getAttribute('data-label'), help = btn._help; if(help){ help.remove(); btn._help = null; }
+  function yes(){ say(tr(ok)); btn.textContent = tr('Copied'); clearTimeout(btn._t); btn._t = setTimeout(function(){ btn.textContent = tr(label); }, 2500); }
   function no(){
     var h = btn._help = document.createElement('div'), p = document.createElement('p'), a = box; h.style.cssText = 'flex-basis:100%;width:100%'; p.className = 'empty'; p.style.marginTop = '8px'; p.setAttribute('role','alert');
-    p.textContent = 'Your browser blocked the button. The words are highlighted: press on them, then tap Copy.'; h.appendChild(p);
-    if(!a){ a = document.createElement('textarea'); a.readOnly = true; a.rows = 5; a.value = t; a.style.marginTop = '8px'; a.setAttribute('aria-label','Words to copy'); h.appendChild(a); }
+    p.textContent = tr('Your browser blocked the button. The words are highlighted: press on them, then tap Copy.'); h.appendChild(p);
+    if(!a){ a = document.createElement('textarea'); a.readOnly = true; a.rows = 5; a.value = t; a.style.marginTop = '8px'; a.setAttribute('aria-label', tr('Words to copy')); h.appendChild(a); }
     btn.parentNode.insertBefore(h, btn.nextSibling); a.focus(); a.setSelectionRange(0, a.value.length);
   }
   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(yes, function(){ first ? yes() : no(); });
@@ -832,50 +1077,47 @@ function mini(label, fn, aria){ var b = document.createElement('button'); b.type
 function item(title, sub, acts){ var li = document.createElement('li'), d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('small'), a = document.createElement('div'); b.textContent = title; s.textContent = sub; d.appendChild(b); d.appendChild(s); a.className = 'acts'; acts.forEach(function(x){ a.appendChild(x); }); li.appendChild(d); li.appendChild(a); return li; }
 function renderPicks(){
   var ul = $('picks'); ul.textContent = '';
-  picks.forEach(function(p){ ul.appendChild(item(p.name, p.title + ' · ' + when(p.time), [mini('Share', function(){ openShare(p); }, 'Share the result: ' + p.name)])); });
+  picks.forEach(function(p){ ul.appendChild(item(p.name, view(p).title + ' · ' + when(p.time), [mini(tr('Share'), function(){ openShare(p); }, tr('Share the result: {t}', {t:p.name}))])); });
   $('noPicks').hidden = !!picks.length; $('pickActs').hidden = !picks.length && !cur.out.length; $('putBack').hidden = !cur.out.length;
 }
 $('copyAll').onclick = function(){ copy(picks.slice().reverse().map(function(p,i){ return (i+1) + '. ' + p.name + ' (' + when(p.time) + ')'; }).join('\n'), 'List copied.', this); };
-$('clearPicks').onclick = function(){ var old = picks; picks = []; persist(); renderPicks(); say('Results cleared.', function(){ picks = old; persist(); renderPicks(); }); };
-$('putBack').onclick = function(){ var b = snap(); cur.text = lines().concat(cur.out).join('\n'); cur.out = []; apply(); say('Everyone is back on the wheel.', b); };
+$('clearPicks').onclick = function(){ var old = picks; picks = []; persist(); renderPicks(); say(tr('Results cleared.'), function(){ picks = old; persist(); renderPicks(); }); };
+$('putBack').onclick = function(){ var b = snap(); cur.text = lines().concat(cur.out).join('\n'); cur.out = []; apply(); say(tr('Everyone is back on the wheel.'), b); };
 
 /* ---------- toast with undo ---------- */
 var tt;
 function say(msg, undo){
   var t = $('toast'), b = t.querySelector('button'); (dlg.open ? dlg : document.body).appendChild(t);
-  t.querySelector('span').textContent = msg; b.hidden = !undo; b.onclick = function(){ t.classList.remove('show'); undo(); };
+  t.querySelector('span').textContent = msg; b.hidden = !undo; b.textContent = tr('Undo'); b.onclick = function(){ t.classList.remove('show'); undo(); };
   t.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove('show'); }, undo ? 7000 : 2800);
 }
 function snap(){ var s = JSON.stringify(cur); return function(){ cur = clean(JSON.parse(s)); apply(); }; }
 
 /* ---------- controls ---------- */
 function words(){
-  var p = PRESETS[cur.preset], it = cur.item.trim().replace(/^(an?|the|my|our)\s+/i,'');
-  if(!p.item || !it){ cur.title = p.title; cur.line = p.line; return; }
-  var many = /[^s']s$/i.test(it);
-  cur.title = (cur.preset === 'gift' ? 'Who gets the ' : 'Who wins the ') + it + '?';
-  cur.line = 'The ' + it + (many ? ' go to' : ' goes to');
+  var a = auto(cur.preset, cur.item, lang); cur.title = a.title; cur.line = a.line;
 }
 function choose(k){
   var p = PRESETS[k], was = PRESETS[cur.preset], b = snap(), swapped = false;
-  if(p.list){ if(!was.list && !cur.sample) cur.stash = cur.text; swapped = !cur.sample; cur.text = p.list.join('\n'); cur.sample = true; }
-  else if(was.list){ swapped = !cur.sample; cur.text = cur.stash || SAMPLE.join('\n'); cur.sample = !cur.stash; }
+  if(p.list){ if(!was.list && !cur.sample) cur.stash = cur.text; swapped = !cur.sample; cur.text = starter(k, lang); cur.sample = true; }
+  else if(was.list){ swapped = !cur.sample; cur.text = cur.stash || starter(k, lang); cur.sample = !cur.stash; }
   cur.preset = k; cur.center = cur.center === 'photo' ? 'photo' : p.center; cur.brand = p.brand; words(); apply();
-  if(swapped) say('Wheel switched.', b);
+  if(swapped) say(tr('Wheel switched.'), b);
 }
 function apply(){
+  relang(cur);
   $('names').value = cur.text; $('title').value = cur.title; $('line').value = cur.line; $('item').value = cur.item;
   $('oSound').checked = cur.sound; $('oConfetti').checked = cur.confetti; $('oRemove').checked = cur.remove;
   controls(); if(cur.photo) loadPhoto(); refresh(); renderPicks(); persist();
 }
 function controls(){
   var p = PRESETS[cur.preset], box = $('presets'), k; box.textContent = '';
-  for(k in PRESETS) (function(k){ chip(box, PRESETS[k].label, cur.preset === k, function(){ choose(k); }); })(k);
+  for(k in PRESETS) (function(k){ chip(box, tr(PRESETS[k].label), cur.preset === k, function(){ choose(k); }); })(k);
   $('itemField').hidden = !p.item;
-  $('namesLab').textContent = p.noun.charAt(0).toUpperCase() + p.noun.slice(1) + 's, one per line';
+  $('namesLab').textContent = tr(p.noun.charAt(0).toUpperCase() + p.noun.slice(1) + 's, one per line');
   eg();
   box = $('sets'); box.textContent = '';
-  for(k in SETS) swatch(k, SETS[k].label, SETS[k].c); swatch('custom','Your colors',cur.custom);
+  for(k in SETS) swatch(k, SETS[k].label, SETS[k].c); swatch('custom',tr('Your colors'),cur.custom);
   function swatch(k, label, cols){
     var b = document.createElement('button'), i = document.createElement('i'); b.type = 'button'; b.className = 'sw'; b.setAttribute('aria-pressed', cur.set === k ? 'true' : 'false');
     cols.forEach(function(c){ var s = document.createElement('span'); s.style.background = c; i.appendChild(s); }); b.appendChild(i); b.appendChild(document.createTextNode(label));
@@ -884,30 +1126,37 @@ function controls(){
   var pk = $('customPicks'); pk.hidden = cur.set !== 'custom';
   if(!pk.contains(document.activeElement)){
     pk.textContent = '';
-    cur.custom.forEach(function(c,i){ var l = document.createElement('label'), n = document.createElement('input'); n.type = 'color'; n.value = c; n.oninput = function(){ cur.custom[i] = n.value; $('sets').lastChild.querySelectorAll('span')[i].style.background = n.value; persist(); refresh(); }; l.appendChild(n); l.appendChild(document.createTextNode('Color ' + (i+1))); pk.appendChild(l); });
+    cur.custom.forEach(function(c,i){ var l = document.createElement('label'), n = document.createElement('input'); n.type = 'color'; n.value = c; n.oninput = function(){ cur.custom[i] = n.value; $('sets').lastChild.querySelectorAll('span')[i].style.background = n.value; persist(); refresh(); }; l.appendChild(n); l.appendChild(document.createTextNode(tr('Color {n}', {n:i+1}))); pk.appendChild(l); });
   }
   box = $('centers'); box.textContent = '';
-  for(k in CENTERS) (function(k){ chip(box, k === 'photo' && cur.photo ? 'My photo (tap to change)' : CENTERS[k], cur.center === k, function(){ if(k === 'photo' && (!cur.photo || cur.center === 'photo')){ $('photoFile').click(); return; } cur.center = k; persist(); controls(); refresh(); }); })(k);
+  for(k in CENTERS) (function(k){ chip(box, tr(k === 'photo' && cur.photo ? 'My photo (tap to change)' : CENTERS[k]), cur.center === k, function(){ if(k === 'photo' && (!cur.photo || cur.center === 'photo')){ $('photoFile').click(); return; } cur.center = k; persist(); controls(); refresh(); }); })(k);
   box = $('lengths'); box.textContent = '';
-  ['4','7','12','0'].forEach(function(k){ chip(box, LENGTHS[k], String(cur.len) === k, function(){ cur.len = +k; persist(); controls(); }); });
+  ['4','7','12','0'].forEach(function(k){ chip(box, tr(LENGTHS[k]), String(cur.len) === k, function(){ cur.len = +k; persist(); controls(); }); });
   var ul = $('saved'); ul.textContent = ''; ul.hidden = !saved.length;
   saved.forEach(function(s, i){
     ul.appendChild(item(s.name, noun(s.w.text.split('\n').filter(function(x){ return x.trim(); }).length, PRESETS[s.w.preset].noun), [
-      mini('Open', function(){ var b = snap(); cur = clean(JSON.parse(JSON.stringify(s.w))); apply(); say('Opened ' + s.name + '.', b); $('stage').scrollIntoView({block:'start'}); }, 'Open ' + s.name),
-      mini('Delete', function(){ saved.splice(i,1); persist(); controls(); say('Deleted.', function(){ saved.splice(i,0,s); persist(); controls(); }); }, 'Delete ' + s.name)]));
+      mini(tr('Open'), function(){ var b = snap(); cur = clean(JSON.parse(JSON.stringify(s.w))); apply(); say(tr('Opened {t}.', {t:s.name}), b); $('stage').scrollIntoView({block:'start'}); }, tr('Open {t}', {t:s.name})),
+      mini(tr('Delete'), function(){ saved.splice(i,1); persist(); controls(); say(tr('Deleted.'), function(){ saved.splice(i,0,s); persist(); controls(); }); }, tr('Delete {t}', {t:s.name}))]));
   });
 }
-function eg(){ $('lineEg').textContent = 'Reads like: ' + (cur.line ? cur.line + ' ' : '') + (list[0] || lines()[0] || 'Avery'); }
+function eg(){ $('lineEg').textContent = tr('Reads like: {t}', {t:(cur.line ? cur.line + ' ' : '') + (lines()[0] || 'Avery')}); }
 
 var deb;
 $('names').addEventListener('input', function(){ cur.text = this.value; cur.sample = false; cur.out = []; clearTimeout(deb); deb = setTimeout(function(){ refresh(); renderPicks(); persist(); }, 90); });
 /* Sample names clear themselves when you tap in, and come back if you leave without typing */
 $('names').addEventListener('focus', function(){ if(cur.sample && !PRESETS[cur.preset].list) this.value = ''; });
 $('names').addEventListener('blur', function(){ if(cur.sample && !this.value.trim()) this.value = cur.text; });
+/* Paste 60 names or 600: one per line, or run together with commas. A second paste starts on its own line. */
 $('names').addEventListener('paste', function(e){
-  var t = e.clipboardData && e.clipboardData.getData('text'); if(!t || /[\r\n]/.test(t.trim()) || (t.match(/[,;\t]/g) || []).length < 2) return;
-  e.preventDefault(); var parts = t.split(/[,;\t]/).map(function(s){ return s.trim(); }).filter(Boolean), s = this.selectionStart, v = this.value;
-  this.value = v.slice(0,s) + parts.join('\n') + v.slice(this.selectionEnd); cur.text = this.value; cur.sample = false; refresh(); persist(); say('Split into ' + parts.length + ' lines.');
+  var t = e.clipboardData && e.clipboardData.getData('text'); if(!t) return;
+  var rows = t.split(/\r?\n/).filter(function(x){ return x.trim(); }), seps = (t.match(/[,;]/g) || []).length;
+  if(rows.length === 1) seps += (t.trim().match(/\t/g) || []).length;
+  var parts = (seps >= 2*rows.length ? t.split(rows.length === 1 ? /[,;\t]/ : /[,;\r\n]/) : rows).map(tidy).filter(Boolean);
+  if(parts.length < 2) return;
+  e.preventDefault(); var b = snap(), v = this.value, s = this.selectionStart, head = v.slice(0,s), tail = v.slice(this.selectionEnd);
+  if(head && !/\n$/.test(head)) head += '\n'; if(tail && !/^\r?\n/.test(tail)) tail = '\n' + tail;
+  head += parts.join('\n'); this.value = head + tail; this.setSelectionRange(head.length, head.length); this.scrollTop = tail ? this.scrollTop : this.scrollHeight;
+  cur.text = this.value; cur.sample = false; cur.out = []; refresh(); renderPicks(); persist(); say(tr('{c} added.', {c:noun(parts.length)}), b);
 });
 $('item').addEventListener('input', function(){ cur.item = this.value; words(); $('title').value = cur.title; $('line').value = cur.line; eg(); refresh(); persist(); });
 $('title').addEventListener('input', function(){ cur.title = this.value; refresh(); persist(); });
@@ -915,8 +1164,8 @@ $('line').addEventListener('input', function(){ cur.line = this.value; eg(); per
 function edit(fn, msg){ var b = snap(), l = fn(lines()); cur.text = l.join('\n'); $('names').value = cur.text; refresh(); persist(); if(msg) say(msg, b); }
 $('shuffle').onclick = function(){ edit(function(l){ for(var i=l.length-1;i>0;i--){ var j = randInt(i+1), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }); };
 $('sort').onclick = function(){ edit(function(l){ return l.sort(function(a,b){ return a.localeCompare(b, undefined, {sensitivity:'base', numeric:true}); }); }); };
-$('dedupe').onclick = function(){ edit(function(l){ var s = {}; return l.filter(function(x){ var k = 'k' + x.toLowerCase(); if(s[k]) return false; return (s[k] = true); }); }, 'Repeats removed.'); };
-$('clear').onclick = function(){ edit(function(){ cur.sample = false; cur.out = []; return []; }, 'Cleared.'); $('names').focus(); };
+$('dedupe').onclick = function(){ edit(function(l){ var s = {}; return l.filter(function(x){ var k = 'k' + x.toLowerCase(); if(s[k]) return false; return (s[k] = true); }); }, tr('Repeats removed.')); };
+$('clear').onclick = function(){ edit(function(){ cur.sample = false; cur.out = []; return []; }, tr('Cleared.')); $('names').focus(); };
 [['oSound','sound'],['oConfetti','confetti'],['oRemove','remove']].forEach(function(x){ $(x[0]).onchange = function(){ cur[x[1]] = this.checked; persist(); }; });
 
 $('photoFile').onchange = function(){
@@ -925,25 +1174,25 @@ $('photoFile').onchange = function(){
   im.onload = function(){
     var s = 420, c = document.createElement('canvas'), m = Math.max(s/im.width, s/im.height); c.width = c.height = s;
     c.getContext('2d').drawImage(im, (s-im.width*m)/2, (s-im.height*m)/2, im.width*m, im.height*m); URL.revokeObjectURL(u);
-    cur.photo = c.toDataURL('image/jpeg', .85); cur.center = 'photo'; loadPhoto(); controls(); persist(); say('Photo added to the wheel.');
+    cur.photo = c.toDataURL('image/jpeg', .85); cur.center = 'photo'; loadPhoto(); controls(); persist(); say(tr('Photo added to the wheel.'));
   };
-  im.onerror = function(){ URL.revokeObjectURL(u); say("That photo wouldn't open. Try another one."); };
+  im.onerror = function(){ URL.revokeObjectURL(u); say(tr("That photo wouldn't open. Try another one.")); };
   im.src = u;
 };
 function loadPhoto(){ var im = new Image(); im.onload = function(){ photoImg = im; paint(); }; im.src = cur.photo; }
 
 /* ---------- save + link ---------- */
 $('saveBtn').onclick = function(){
-  var n = $('saveName').value.trim() || cur.title || 'My wheel', w = JSON.parse(JSON.stringify(cur)), i = saved.findIndex(function(s){ return s.name.toLowerCase() === n.toLowerCase(); });
+  var n = $('saveName').value.trim() || cur.title || tr('My wheel'), w = JSON.parse(JSON.stringify(cur)), i = saved.findIndex(function(s){ return s.name.toLowerCase() === n.toLowerCase(); });
   if(i >= 0) saved[i] = {name:n, w:w}; else saved.unshift({name:n, w:w});
-  persist(); controls(); $('saveName').value = ''; say(i >= 0 ? 'Saved over ' + n + '.' : 'Saved as ' + n + '.');
+  persist(); controls(); $('saveName').value = ''; say(tr(i >= 0 ? 'Saved over {t}.' : 'Saved as {t}.', {t:n}));
 };
 function pack(o){ var b = new TextEncoder().encode(JSON.stringify(o)), s = ''; b.forEach(function(x){ s += String.fromCharCode(x); }); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function unpack(t){ var s = atob(t.replace(/-/g,'+').replace(/_/g,'/')), b = new Uint8Array(s.length), i; for(i=0;i<s.length;i++) b[i] = s.charCodeAt(i); return JSON.parse(new TextDecoder().decode(b)); }
 $('linkBtn').onclick = function(){
-  var o = {preset:cur.preset, item:cur.item, title:cur.title, line:cur.line, text:lines().join('\n'), sample:cur.sample, set:cur.set, center:cur.center === 'photo' ? 'star' : cur.center, brand:cur.brand, remove:cur.remove};
+  var o = {preset:cur.preset, item:cur.item, title:cur.title, line:cur.line, text:lines().join('\n'), sample:cur.sample, set:cur.set, center:cur.center === 'photo' ? 'star' : cur.center, brand:cur.brand, remove:cur.remove, lang:lang};
   if(cur.set === 'custom') o.custom = cur.custom;
-  var u = SITE + '#w=' + pack(o); if(u.length > 8000){ say('This list is too long for a link. Save it on this device instead.'); return; }
+  var u = SITE + '#w=' + pack(o); if(u.length > 8000){ say(tr('This list is too long for a link. Save it on this device instead.')); return; }
   copy(u, 'Link copied.', this);
 };
 
@@ -961,7 +1210,7 @@ $('spinBtn').onclick = spin; wheel.onclick = spin;
 
 /* ---------- open and close sections ---------- */
 var folds = Array.prototype.slice.call(document.querySelectorAll('details.fold')), allBtn = document.querySelector('button.fold-all');
-function sync(){ var all = folds.every(function(d){ return d.open; }); allBtn.textContent = all ? 'Close all' : 'Open all'; allBtn.setAttribute('aria-expanded', all ? 'true' : 'false'); }
+function sync(){ var all = folds.every(function(d){ return d.open; }); allBtn.textContent = tr(all ? 'Close all' : 'Open all'); allBtn.setAttribute('aria-expanded', all ? 'true' : 'false'); }
 allBtn.onclick = function(){ var o = !folds.every(function(d){ return d.open; }); folds.forEach(function(d){ d.open = o; }); sync(); };
 folds.forEach(function(d){ d.addEventListener('toggle', sync); });
 document.addEventListener('click', function(e){
@@ -973,16 +1222,19 @@ document.addEventListener('click', function(e){
 });
 
 /* ---------- start ---------- */
-var had = load(), h = location.hash, mine = null;
-try{
-  var m = h.match(/^#w=([\w-]+)$/), g = h.match(/^#gift=(.+)$/), o = null;
-  if(m) o = unpack(m[1]);
-  else if(g) o = {preset:'gift', item:decodeURIComponent(g[1].replace(/\+/g,' '))};
-  else if(start && !had) o = start;
-  if(o){ if(had) mine = snap(); cur = clean(o); if(!o.title) words(); if(m || g) history.replaceState(null, '', location.pathname); }
-}catch(e){ say("That wheel link didn't open. Here's a fresh one."); }
+var had = load(), h = location.hash, mine = null, bad = false, o = null;
+collect($('ss-main')); collect(dlg);
+/* Address endings: #filipino, #gift=bike, #filipino&gift=bike, or a copied wheel link (#w=...) */
+var bits = h.slice(1).split('&'), wantFil = bits.indexOf('filipino') >= 0 || bits.indexOf('tagalog') >= 0, bit = function(k){ var x = bits.filter(function(b){ return b.indexOf(k + '=') === 0; })[0]; return x ? x.slice(k.length + 1) : ''; };
+try{ if(bit('w')) o = unpack(bit('w')); else if(bit('gift')) o = {preset:'gift', item:decodeURIComponent(bit('gift').replace(/\+/g,' '))}; else if(start && !had) o = start; }catch(e){ bad = true; }
+if(wantFil) langSet = 'fil';
+setLang(langSet || (o && o.lang === 'fil' ? 'fil' : '') || (/^(fil|tl)\b/i.test(navigator.language || '') ? 'fil' : 'en'));
+if(o){ if(had) mine = snap(); cur = clean(o); if(!o.title) words(); if(!o.text) cur.text = starter(cur.preset, lang); }
+if(o || wantFil || bad) try{ history.replaceState(null, '', location.pathname); }catch(e){}
+if(bad) say(tr("That wheel link didn't open. Here's a fresh one."));
+Array.prototype.forEach.call(document.querySelectorAll('.lang button'), function(b){ b.onclick = function(){ if(spinning) return; langSet = b.getAttribute('data-lang'); setLang(langSet); apply(); sync(); }; });
 apply();
-if(mine) say('Opened the wheel from your link.', mine);
+if(mine) say(tr('Opened the wheel from your link.'), mine);
 if(/^#(step-\d|fair)$/.test(h)){ folds.forEach(function(d){ d.open = '#' + d.id === h; }); setTimeout(function(){ $(h.slice(1)).scrollIntoView({block:'start'}); }, 0); }
 sync();
 logoImg = null; var lg = new Image(); lg.onload = function(){ logoImg = lg; paint(); }; lg.src = '/sheva-studio-mark.svg';
