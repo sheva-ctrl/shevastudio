@@ -39,6 +39,14 @@
   .objective{margin-top:12px;padding:11px 14px;border-radius:14px;background:#ece7fb;font-size:16px}
   .objective strong{color:var(--purple-deep)}
 
+  .how{list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+  .how li{counter-increment:n;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-weight:600;font-size:15.5px;line-height:1.25}
+  .how li::before{content:counter(n);width:30px;height:30px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:16px}
+  @media (min-width:600px){.how li{flex-direction:row;text-align:left;font-size:17px}}
+  #addBtn{width:100%;max-width:440px;min-height:56px;font-size:19px;margin-top:14px}
+  #goBtn{width:100%;min-height:56px;font-size:18px;margin-top:12px}
+  #pasteBtn{width:100%;margin-bottom:10px;border-color:var(--purple);color:var(--purple-deep)}
+
   .lang{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#fff;border:1.5px solid var(--line);margin-bottom:12px}
   .lang button{appearance:none;border:0;background:none;min-height:44px;padding:8px 18px;border-radius:999px;font:600 16px/1.2 var(--body);color:var(--ink);cursor:pointer}
   .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
@@ -218,8 +226,9 @@ a.fold-next .arrow{flex:none;width:34px;height:34px;border-radius:50%;background
 <div class="hero">
   <div class="lang" role="group" aria-label="Language / Wika"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="fil" lang="fil" aria-pressed="false">Filipino</button></div>
   <h1>SPIN THE <span class="grad">WHEEL</span></h1>
-  <p class="lede">You add names. The wheel picks one.</p>
   <p class="objective"><strong>By the end:</strong> you'll have a random pick and a picture of it, ready to post.</p>
+  <ol class="how"><li><span>Add your names</span></li><li><span>Tap Spin</span></li><li><span>Share the winner</span></li></ol>
+  <a class="btn btn-main" id="addBtn" href="#step-1" data-names="">Add Your Names</a>
 </div>
 
 <div class="grid">
@@ -243,23 +252,15 @@ a.fold-next .arrow{flex:none;width:34px;height:34px;border-radius:50%;background
 </div>
 
 <div class="steps-col">
-<div class="fold-help" style="margin-top:0"><p><b>How this works:</b> add names, spin, share. Tap a section to open it.</p><button class="fold-all" type="button">Open all</button></div>
+<div class="fold-help" style="margin-top:0"><p><b>You only need step 1.</b> The rest is optional. Tap a section to open it.</p><button class="fold-all" type="button">Open all</button></div>
 
 <details class="fold" id="step-1" open="">
   <summary><span aria-hidden="true" class="fold-num">1</span><span><span class="fold-meta">Start here</span><h2 class="fold-title">Add your names</h2></span><span aria-hidden="true" class="fold-chev"></span></summary>
   <div class="fold-body">
     <div class="field">
-      <p class="lab" id="forLab">What's the wheel for?</p>
-      <div class="chips" id="presets" role="group" aria-labelledby="forLab"></div>
-    </div>
-    <div class="field" id="itemField">
-      <label for="item">What are you giving away?</label>
-      <input type="text" id="item" maxlength="60" autocapitalize="none" autocomplete="off" placeholder="elliptical"/>
-      <p class="hint">This writes the words on your wheel and your result for you.</p>
-    </div>
-    <div class="field">
       <label for="names" id="namesLab">Names, one per line</label>
-      <textarea id="names" rows="8" autocapitalize="words" autocorrect="off" autocomplete="off" spellcheck="false" aria-describedby="count namesHint"></textarea>
+      <button type="button" class="btn" id="pasteBtn" hidden>Paste My List</button>
+      <textarea id="names" rows="8" placeholder="Paste or type your names here" autocapitalize="words" autocorrect="off" autocomplete="off" spellcheck="false" aria-describedby="count namesHint"></textarea>
       <div class="row">
         <button type="button" class="mini" id="shuffle">Shuffle</button>
         <button type="button" class="mini" id="sort">A to Z</button>
@@ -267,14 +268,24 @@ a.fold-next .arrow{flex:none;width:34px;height:34px;border-radius:50%;background
         <button type="button" class="mini" id="clear">Clear</button>
       </div>
       <p class="count" id="count" role="status"></p>
-      <p class="hint" id="namesHint">Type them, or copy a whole list and paste it here. Long lists are fine. Want to give someone an extra chance? Put their name in twice.</p>
+      <a class="btn btn-main" id="goBtn" href="#stage" hidden>Go to the Wheel</a>
+      <p class="hint" id="namesHint">Copy your list from anywhere and paste it in, up to 2,000 names. Want to give someone an extra chance? Put their name in twice.</p>
     </div>
-    <div class="fold-next-wrap"><a class="fold-next" data-fold-next="" href="#step-2"><span><small>Next · 2</small><b>Make it yours</b></span><span aria-hidden="true" class="arrow">→</span></a></div>
+    <div class="field">
+      <p class="lab" id="forLab">What's the wheel for?</p>
+      <div class="chips" id="presets" role="group" aria-labelledby="forLab"></div>
+    </div>
+    <div class="field" id="itemField">
+      <label for="item">What are you giving away?</label>
+      <input type="text" id="item" maxlength="60" autocapitalize="none" autocomplete="off" placeholder="bike"/>
+      <p class="hint">This writes the words on your wheel and your result for you.</p>
+    </div>
+    <div class="fold-next-wrap"><a class="fold-next" data-spin="" href="#stage"><span><small>Next</small><b>Go to the wheel and spin</b></span><span aria-hidden="true" class="arrow">↑</span></a></div>
   </div>
 </details>
 
 <details class="fold" id="step-2">
-  <summary><span aria-hidden="true" class="fold-num">2</span><span><span class="fold-meta">Words, colors, photo</span><h2 class="fold-title">Make it yours</h2></span><span aria-hidden="true" class="fold-chev"></span></summary>
+  <summary><span aria-hidden="true" class="fold-num">+</span><span><span class="fold-meta">Optional: words, colors, photo</span><h2 class="fold-title">Make it yours</h2></span><span aria-hidden="true" class="fold-chev"></span></summary>
   <div class="fold-body">
     <div class="field"><label for="title">Words above the wheel</label><input type="text" id="title" maxlength="90" autocomplete="off"/></div>
     <div class="field"><label for="line">Words before the winner's name</label><input type="text" id="line" maxlength="90" autocomplete="off"/><p class="hint" id="lineEg"></p></div>
@@ -287,12 +298,12 @@ a.fold-next .arrow{flex:none;width:34px;height:34px;border-radius:50%;background
       <input type="file" id="photoFile" accept="image/*" hidden/>
       <p class="hint">A photo of what you're giving away works well here. It stays on your device.</p>
     </fieldset>
-    <div class="fold-next-wrap"><a class="fold-next" data-fold-next="" href="#step-3"><span><small>Next · 3</small><b>Set up the spin</b></span><span aria-hidden="true" class="arrow">→</span></a></div>
+    <div class="fold-next-wrap"><a class="fold-next" data-fold-next="" href="#step-3"><span><small>Next</small><b>Set up the spin</b></span><span aria-hidden="true" class="arrow">→</span></a></div>
   </div>
 </details>
 
 <details class="fold" id="step-3">
-  <summary><span aria-hidden="true" class="fold-num">3</span><span><span class="fold-meta">Speed, sound, more than one winner</span><h2 class="fold-title">Set up the spin</h2></span><span aria-hidden="true" class="fold-chev"></span></summary>
+  <summary><span aria-hidden="true" class="fold-num">+</span><span><span class="fold-meta">Optional: speed, sound, several winners</span><h2 class="fold-title">Set up the spin</h2></span><span aria-hidden="true" class="fold-chev"></span></summary>
   <div class="fold-body">
     <fieldset class="field"><legend>How long should it spin?</legend><div class="chips" id="lengths"></div></fieldset>
     <div class="field">
@@ -313,7 +324,7 @@ a.fold-next .arrow{flex:none;width:34px;height:34px;border-radius:50%;background
 </details>
 
 <details class="fold" id="step-4">
-  <summary><span aria-hidden="true" class="fold-num">4</span><span><span class="fold-meta">Picture + words to post</span><h2 class="fold-title">Share your results</h2></span><span aria-hidden="true" class="fold-chev"></span></summary>
+  <summary><span aria-hidden="true" class="fold-num">+</span><span><span class="fold-meta">After you spin: picture + words to post</span><h2 class="fold-title">Share your results</h2></span><span aria-hidden="true" class="fold-chev"></span></summary>
   <div class="fold-body">
     <p class="empty" id="noPicks">Nothing yet. Spin the wheel and every result shows up here, with a picture you can post.</p>
     <ul class="list" id="picks"></ul>
@@ -322,12 +333,12 @@ a.fold-next .arrow{flex:none;width:34px;height:34px;border-radius:50%;background
       <button type="button" class="mini" id="putBack" hidden>Put winners back on the wheel</button>
       <button type="button" class="mini" id="clearPicks">Clear results</button>
     </div>
-    <div class="fold-next-wrap"><a class="fold-next" data-fold-next="" href="#step-5"><span><small>Next · 5</small><b>Save it for next time</b></span><span aria-hidden="true" class="arrow">→</span></a></div>
+    <div class="fold-next-wrap"><a class="fold-next" data-fold-next="" href="#step-5"><span><small>Next</small><b>Save it for next time</b></span><span aria-hidden="true" class="arrow">→</span></a></div>
   </div>
 </details>
 
 <details class="fold" id="step-5">
-  <summary><span aria-hidden="true" class="fold-num">5</span><span><span class="fold-meta">Use it again</span><h2 class="fold-title">Save it for next time</h2></span><span aria-hidden="true" class="fold-chev"></span></summary>
+  <summary><span aria-hidden="true" class="fold-num">+</span><span><span class="fold-meta">Optional: use it again</span><h2 class="fold-title">Save it for next time</h2></span><span aria-hidden="true" class="fold-chev"></span></summary>
   <div class="fold-body">
     <p class="fold-lede">The wheel you're working on is still here when you come back on this device. Save a copy when you want to keep more than one.</p>
     <div class="field"><label for="saveName">Name this wheel</label>
@@ -436,24 +447,40 @@ var start = window.SS_WHEEL_START || null;
    The page is written in English. Each English line is a key here, with its Filipino next to it.
    Change an English line on the page and its key has to change too, or that line stays in English. */
 var FIL = {
+  "The wheel holds {m}. The last {n} on your list are not on it.": "Hanggang {m} lang ang kasya sa wheel. Hindi kasama ang huling {n} sa listahan mo.",
+  "No names yet. Paste or type your list above.": "Wala pang pangalan. I-paste o i-type ang listahan mo sa itaas.",
+  "Tap Spin": "I-tap ang I-spin",
+  "Share the winner": "I-share ang panalo",
+  "Add Your Names": "Ilagay ang mga Pangalan",
+  "Paste My List": "I-paste ang Listahan Ko",
+  "Paste or type your names here": "I-paste o i-type dito ang mga pangalan",
+  "Go to the Wheel": "Pumunta sa Wheel",
+  "Copy your list from anywhere and paste it in, up to 2,000 names. Want to give someone an extra chance? Put their name in twice.": "Kopyahin ang listahan mo kahit saan galing at i-paste rito, hanggang 2,000 pangalan. Gusto mong bigyan ng dagdag na tsansa ang isang tao? Ilagay nang dalawang beses ang pangalan niya.",
+  "<b>You only need step 1.</b> The rest is optional. Tap a section to open it.": "<b>Step 1 lang ang kailangan.</b> Opsyonal ang iba. I-tap ang isang bahagi para buksan ito.",
+  "Optional: words, colors, photo": "Opsyonal: mga salita, kulay, litrato",
+  "Optional: speed, sound, several winners": "Opsyonal: bilis, tunog, ilang panalo",
+  "After you spin: picture + words to post": "Pagkatapos mag-spin: picture + mga salitang ipo-post",
+  "Optional: use it again": "Opsyonal: gamitin ulit",
+  "Try a Spin": "Subukang I-spin",
+  "These are sample names.": "Halimbawa lang ang mga pangalang ito.",
+  "Edit the list": "I-edit ang listahan",
+  "bike": "bike",
+  "Press and hold in the box, then tap Paste.": "Pindutin nang matagal ang kahon, tapos i-tap ang Paste.",
+  "Nothing copied yet. Copy your list first, then tap this.": "Wala pang nakopya. Kopyahin muna ang listahan mo, tapos i-tap ito.",
   "SPIN THE <span class=\"grad\">WHEEL</span>": "I-SPIN ANG <span class=\"grad\">WHEEL</span>",
-  "You add names. The wheel picks one.": "Ilagay ang mga pangalan. Ang wheel ang pipili.",
   "<strong>By the end:</strong> you'll have a random pick and a picture of it, ready to post.": "<strong>Pagkatapos nito:</strong> may random na napili ka na at picture na puwedeng i-post.",
   "The wheel": "Ang wheel",
   "Exit": "Isara",
   "Big Screen": "Big Screen",
   "Spin": "I-spin",
   "Spinning": "Umiikot",
-  "<b>How this works:</b> add names, spin, share. Tap a section to open it.": "<b>Paano ito gamitin:</b> maglagay ng mga pangalan, i-spin, i-share. I-tap ang isang bahagi para buksan ito.",
   "Open all": "Buksan lahat",
   "Close all": "Isara lahat",
-  "These are sample names. ": "Halimbawa lang ang mga pangalang ito. ",
   "Add yours": "Ilagay ang sa iyo",
   "Start here": "Magsimula rito",
   "Add your names": "Ilagay ang mga pangalan",
   "What's the wheel for?": "Para saan ang wheel?",
   "What are you giving away?": "Ano ang ipamimigay mo?",
-  "elliptical": "elliptical",
   "This writes the words on your wheel and your result for you.": "Ito na ang magsusulat ng mga salita sa wheel at sa resulta mo.",
   "Names, one per line": "Mga pangalan, isa bawat linya",
   "Ideas, one per line": "Mga ideya, isa bawat linya",
@@ -462,14 +489,9 @@ var FIL = {
   "Shuffle": "I-shuffle",
   "A to Z": "A hanggang Z",
   "Remove repeats": "Alisin ang mga doble",
-  "Clear": "Burahin lahat",
-  "Type them, or copy a whole list and paste it here. Long lists are fine. Want to give someone an extra chance? Put their name in twice.": "I-type ang mga ito, o kopyahin ang buong listahan at i-paste rito. Puwede kahit mahaba. Gusto mong bigyan ng dagdag na tsansa ang isang tao? Ilagay nang dalawang beses ang pangalan niya.",
+  "Clear": "Burahin",
   "Next": "Susunod",
-  "Next · 2": "Susunod · 2",
-  "Next · 3": "Susunod · 3",
-  "Next · 5": "Susunod · 5",
   "Make it yours": "I-customize",
-  "Words, colors, photo": "Mga salita, kulay, litrato",
   "Words above the wheel": "Mga salita sa itaas ng wheel",
   "Words before the winner's name": "Mga salita bago ang pangalan ng panalo",
   "Reads like: {t}": "Ganito ang basa: {t}",
@@ -484,7 +506,6 @@ var FIL = {
   "My photo (tap to change)": "Litrato ko (i-tap para palitan)",
   "A photo of what you're giving away works well here. It stays on your device.": "Bagay rito ang litrato ng ipamimigay mo. Mananatili ito sa device mo.",
   "Set up the spin": "Ayusin ang spin",
-  "Speed, sound, more than one winner": "Bilis, tunog, higit sa isang panalo",
   "How long should it spin?": "Gaano katagal iikot?",
   "Skip the spin": "Walang ikot",
   "Quick": "Mabilis",
@@ -502,7 +523,6 @@ var FIL = {
   "Tap <b>Spin</b>. Post the recording with your result.": "I-tap ang <b>I-spin</b>. I-post ang recording kasama ng resulta mo.",
   "Go to the wheel and spin": "Pumunta sa wheel at i-spin",
   "Share your results": "I-share ang mga resulta",
-  "Picture + words to post": "Picture + mga salitang ipo-post",
   "Nothing yet. Spin the wheel and every result shows up here, with a picture you can post.": "Wala pa. I-spin ang wheel at lalabas dito ang bawat resulta, may kasamang picture na puwede mong i-post.",
   "Copy the whole list": "Kopyahin ang buong listahan",
   "Put winners back on the wheel": "Ibalik ang mga panalo sa wheel",
@@ -510,7 +530,6 @@ var FIL = {
   "Share": "I-share",
   "Share the result: {t}": "I-share ang resulta: {t}",
   "Save it for next time": "I-save para sa susunod",
-  "Use it again": "Gamitin ulit",
   "The wheel you're working on is still here when you come back on this device. Save a copy when you want to keep more than one.": "Nandito pa rin ang wheel mo pagbalik mo sa device na ito. Mag-save ng kopya kung gusto mong magtago ng higit sa isa.",
   "Name this wheel": "Pangalanan ang wheel na ito",
   "Friday giveaway": "Giveaway sa Biyernes",
@@ -706,9 +725,9 @@ function tidy(s){
   if(/^\d{1,4}[.)]$/.test(s)) return '';
   return s.replace(/^(?:\d{1,4}\s*[.)]\s*(?=\D)|\d{1,4}\s+[-–]\s+|[-*•●▪·]\s+)/,'').trim();
 }
-function lines(){
-  return cur.text.split(/\r?\n/).map(tidy).filter(Boolean).slice(0,2000);
-}
+var MAX = 2000;
+function every(){ return cur.text.split(/\r?\n/).map(tidy).filter(Boolean); }
+function lines(){ return every().slice(0, MAX); }
 function repeats(l){ var seen = {}, n = 0; l.forEach(function(x){ var k = 'k' + x.toLowerCase(); if(seen[k]) n++; seen[k] = 1; }); return n; }
 function noun(n, w, l){ w = w || PRESETS[cur.preset].noun; l = l || lang; return n + ' ' + (l === 'fil' ? NOUN_FIL[w] || w : w + (n === 1 ? '' : 's')); }
 
@@ -862,14 +881,16 @@ function refresh(){
   else if(n === 1) c = tr('One {w1} so far. Add one more to spin.', {w1:one});
   else c = tr('{c} on the wheel. Each line has a 1 in {n} chance.', {c:noun(n), n:n});
   if(rep) c += ' ' + (rep === 1 ? tr('One is a repeat.') : tr('{n} are repeats.', {n:rep}));
-  if(!shown) c += ' ' + tr('The list is too long to print on the wheel, but everyone is on it.');
-  $('count').textContent = c;
+  if(!shown && every().length <= MAX) c += ' ' + tr('The list is too long to print on the wheel, but everyone is on it.');
+  var over = every().length - MAX; if(over > 0) c = tr('The wheel holds {m}. The last {n} on your list are not on it.', {m:MAX.toLocaleString('en-US'), n:over.toLocaleString('en-US')}) + ' ' + c;
+  $('count').textContent = cur.sample && !p.list ? tr('No names yet. Paste or type your list above.') : c;
   $('dedupe').hidden = !rep;
-  var note = $('stageNote'); note.textContent = '';
-  if(cur.sample && !p.list){
-    note.appendChild(document.createTextNode(tr('These are sample names. ')));
-    var a = document.createElement('a'); a.href = '#step-1'; a.setAttribute('data-names',''); a.textContent = tr('Add yours'); note.appendChild(a);
-  } else note.textContent = n > 1 ? tr('{c} on the wheel', {c:noun(n)}) : c;
+  /* Until there are real names, the big purple button is "Add Your Names" and spinning is only a try-out */
+  var trying = cur.sample && !p.list, note = $('stageNote'), a = document.createElement('a');
+  $('addBtn').hidden = !trying; $('goBtn').hidden = cur.sample || n < 2;
+  $('spinBtn').classList.toggle('btn-main', !trying); if(!spinning) $('spinBtn').textContent = tr(trying ? 'Try a Spin' : 'Spin');
+  note.textContent = (trying ? tr('These are sample names.') : n > 1 ? tr('{c} on the wheel', {c:noun(n)}) + '.' : c) + ' ';
+  a.href = '#step-1'; a.setAttribute('data-names',''); a.textContent = tr(trying ? 'Add yours' : 'Edit the list'); note.appendChild(a);
   if(!spinning) $('now').textContent = '';
 }
 
@@ -916,7 +937,7 @@ function spin(){
 var pendingRemove = null, active = null;
 function land(w){
   winIdx = w; spinning = false; paint();
-  $('spinBtn').disabled = false; $('spinBtn').textContent = tr('Spin'); $('now').textContent = list[w];
+  $('spinBtn').disabled = false; $('spinBtn').textContent = tr(cur.sample && !PRESETS[cur.preset].list ? 'Try a Spin' : 'Spin'); $('now').textContent = list[w];
   chime();
   var total = picks.reduce(function(s,p){ return s + (p.names ? p.names.length : 0); }, 0);
   var p = {name:list[w], n:list.length, noun:PRESETS[cur.preset].noun, title:cur.title, line:cur.line, ask:PRESETS[cur.preset].ask || '', time:Date.now(), rot:rot, idx:w, look:look(), center:cur.center, preset:cur.preset, item:cur.item, lang:lang};
@@ -927,7 +948,7 @@ function land(w){
 }
 function dropWinner(){
   var w = pendingRemove; pendingRemove = null; if(w === null) return;
-  var l = lines(); if(l[w] === undefined) return;
+  var l = every(); if(l[w] === undefined) return;
   cur.out.push(l[w]); l.splice(w,1); cur.text = l.join('\n'); cur.sample = false; $('names').value = cur.text; persist(); refresh(); renderPicks();
 }
 
@@ -1082,7 +1103,7 @@ function renderPicks(){
 }
 $('copyAll').onclick = function(){ copy(picks.slice().reverse().map(function(p,i){ return (i+1) + '. ' + p.name + ' (' + when(p.time) + ')'; }).join('\n'), 'List copied.', this); };
 $('clearPicks').onclick = function(){ var old = picks; picks = []; persist(); renderPicks(); say(tr('Results cleared.'), function(){ picks = old; persist(); renderPicks(); }); };
-$('putBack').onclick = function(){ var b = snap(); cur.text = lines().concat(cur.out).join('\n'); cur.out = []; apply(); say(tr('Everyone is back on the wheel.'), b); };
+$('putBack').onclick = function(){ var b = snap(); cur.text = every().concat(cur.out).join('\n'); cur.out = []; apply(); say(tr('Everyone is back on the wheel.'), b); };
 
 /* ---------- toast with undo ---------- */
 var tt;
@@ -1147,21 +1168,28 @@ $('names').addEventListener('input', function(){ cur.text = this.value; cur.samp
 $('names').addEventListener('focus', function(){ if(cur.sample && !PRESETS[cur.preset].list) this.value = ''; });
 $('names').addEventListener('blur', function(){ if(cur.sample && !this.value.trim()) this.value = cur.text; });
 /* Paste 60 names or 600: one per line, or run together with commas. A second paste starts on its own line. */
-$('names').addEventListener('paste', function(e){
-  var t = e.clipboardData && e.clipboardData.getData('text'); if(!t) return;
-  var rows = t.split(/\r?\n/).filter(function(x){ return x.trim(); }), seps = (t.match(/[,;]/g) || []).length;
+function addList(t, always){
+  var box = $('names'), rows = t.split(/\r?\n/).filter(function(x){ return x.trim(); }), seps = (t.match(/[,;]/g) || []).length;
   if(rows.length === 1) seps += (t.trim().match(/\t/g) || []).length;
   var parts = (seps >= 2*rows.length ? t.split(rows.length === 1 ? /[,;\t]/ : /[,;\r\n]/) : rows).map(tidy).filter(Boolean);
-  if(parts.length < 2) return;
-  e.preventDefault(); var b = snap(), v = this.value, s = this.selectionStart, head = v.slice(0,s), tail = v.slice(this.selectionEnd);
+  if(!parts.length || (parts.length < 2 && !always)) return false;
+  if(always){ if(cur.sample) box.value = ''; box.setSelectionRange(box.value.length, box.value.length); }
+  var b = snap(), v = box.value, s = box.selectionStart, head = v.slice(0,s), tail = v.slice(box.selectionEnd);
   if(head && !/\n$/.test(head)) head += '\n'; if(tail && !/^\r?\n/.test(tail)) tail = '\n' + tail;
-  head += parts.join('\n'); this.value = head + tail; this.setSelectionRange(head.length, head.length); this.scrollTop = tail ? this.scrollTop : this.scrollHeight;
-  cur.text = this.value; cur.sample = false; cur.out = []; refresh(); renderPicks(); persist(); say(tr('{c} added.', {c:noun(parts.length)}), b);
-});
+  head += parts.join('\n'); box.value = head + tail; box.setSelectionRange(head.length, head.length); box.scrollTop = tail ? box.scrollTop : box.scrollHeight;
+  cur.text = box.value; cur.sample = false; cur.out = []; refresh(); renderPicks(); persist(); say(tr('{c} added.', {c:noun(parts.length)}), b); return true;
+}
+$('names').addEventListener('paste', function(e){ var t = e.clipboardData && e.clipboardData.getData('text'); if(t && addList(t)) e.preventDefault(); });
+/* The phone may ask permission first. If it says no, point to the box instead. */
+$('pasteBtn').hidden = !(navigator.clipboard && navigator.clipboard.readText);
+$('pasteBtn').onclick = function(){
+  function byHand(){ $('names').focus(); say(tr('Press and hold in the box, then tap Paste.')); }
+  try{ navigator.clipboard.readText().then(function(t){ if(!t || !addList(t, true)) say(tr('Nothing copied yet. Copy your list first, then tap this.')); }, byHand); }catch(e){ byHand(); }
+};
 $('item').addEventListener('input', function(){ cur.item = this.value; words(); $('title').value = cur.title; $('line').value = cur.line; eg(); refresh(); persist(); });
 $('title').addEventListener('input', function(){ cur.title = this.value; refresh(); persist(); });
 $('line').addEventListener('input', function(){ cur.line = this.value; eg(); persist(); });
-function edit(fn, msg){ var b = snap(), l = fn(lines()); cur.text = l.join('\n'); $('names').value = cur.text; refresh(); persist(); if(msg) say(msg, b); }
+function edit(fn, msg){ var b = snap(), l = fn(every()); cur.text = l.join('\n'); $('names').value = cur.text; refresh(); persist(); if(msg) say(msg, b); }
 $('shuffle').onclick = function(){ edit(function(l){ for(var i=l.length-1;i>0;i--){ var j = randInt(i+1), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }); };
 $('sort').onclick = function(){ edit(function(l){ return l.sort(function(a,b){ return a.localeCompare(b, undefined, {sensitivity:'base', numeric:true}); }); }); };
 $('dedupe').onclick = function(){ edit(function(l){ var s = {}; return l.filter(function(x){ var k = 'k' + x.toLowerCase(); if(s[k]) return false; return (s[k] = true); }); }, tr('Repeats removed.')); };
@@ -1216,9 +1244,10 @@ folds.forEach(function(d){ d.addEventListener('toggle', sync); });
 document.addEventListener('click', function(e){
   var a = e.target.closest ? e.target.closest('a[href^="#"]') : null; if(!a || a.classList.contains('ss-skip')) return;
   var t = $(a.getAttribute('href').slice(1)); if(!t) return; e.preventDefault();
+  if(t.id === 'stage') $('toast').classList.remove('show');
   var f = a.closest('details.fold'); if(f && f !== t) f.open = false; if(t.tagName === 'DETAILS') t.open = true;
   (a.hasAttribute('data-names') ? $('namesLab') : t).scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
-  if(a.hasAttribute('data-names')) $('names').focus({preventScroll:true}); else (t.querySelector('summary') || $('spinBtn')).focus({preventScroll:true});
+  if(a.hasAttribute('data-names')){ if(cur.sample && !PRESETS[cur.preset].list) $('names').value = ''; ($('pasteBtn').hidden ? $('names') : $('pasteBtn')).focus({preventScroll:true}); } else (t.querySelector('summary') || $('spinBtn')).focus({preventScroll:true});
 });
 
 /* ---------- start ---------- */
