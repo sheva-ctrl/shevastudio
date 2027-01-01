@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>TikTok Queue · Sheva Studio</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Lexend:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  --violet:#6020d0; --violet-2:#7c3aed; --teal:#0891b2;
+  --ink:#15151c; --muted:#55555f; --line:#e7e5ee; --bg:#fcfcfe; --card:#fff; --soft:#f5f3fa;
+  --grad-full:linear-gradient(100deg,#6020d0 0%,#7c3aed 45%,#0891b2 100%);
+  --display:"Syne","Lexend",sans-serif; --body:"Lexend",system-ui,sans-serif; --mono:"Space Mono",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body)}
+.shell{max-width:620px;margin:0 auto;padding:0 20px 96px}
+.top{padding:32px 0 4px}
+.eyebrow{display:flex;align-items:center;gap:10px;font:700 11.5px/1.65 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--violet)}
+.eyebrow i{width:26px;height:3px;border-radius:3px;background:var(--grad-full)}
+h1{font:800 clamp(30px,9vw,44px)/1.1 var(--display);letter-spacing:-.01em;margin:10px 0 10px}
+h1 .accent{background:var(--grad-full);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-weight:300;font-size:16.5px;color:var(--muted);margin:0}
+.lede b{font-weight:500;color:var(--ink)}
+.warn{margin:20px 0 0;padding:16px 18px;border-radius:16px;background:#f3eefd;border:1px solid rgba(96,32,208,.25);font-size:15.5px}
+.warn b{display:block;font-weight:600}
+.warn .copy{margin-top:12px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:22px}
+.when{font:700 14px/1.5 var(--mono);letter-spacing:.04em;color:var(--violet)}
+h2{font:700 22px/1.25 var(--display);letter-spacing:-.01em;margin:4px 0 14px}
+.row{display:flex;gap:16px;align-items:flex-start}
+.row img{display:block;width:96px;height:auto;border-radius:12px;border:1px solid var(--line);flex:none}
+.note{margin:0;font-size:14.5px;font-weight:300;color:var(--muted);line-height:1.55}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.steps .btn,.steps .copy{width:100%}
+.btn,.copy{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:10px 20px;border-radius:16px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 16px/1.35 var(--body);text-align:left;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn span,.copy span{font:400 12px/1.45 var(--mono);color:var(--muted)}
+.btn.main{border:0;color:#fff;background:var(--grad-full);box-shadow:0 6px 22px rgba(96,32,208,.25)}
+.btn.main span{color:#fff}
+.btn.ready,.btn.main.ready{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.ready span{color:#fff}
+.copy.done{background:var(--ink);color:#fff;border-color:var(--ink)}
+.copy.done span{color:#fff}
+.btn:focus-visible,.copy:focus-visible,summary:focus-visible,.tick input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.savehelp{margin:10px 0 0;font-size:15px;font-weight:500}
+details{margin-top:12px;font-size:15px}
+summary{cursor:pointer;color:var(--muted);padding:8px 0}
+.read{white-space:pre-line;background:var(--soft);border-radius:14px;padding:14px 16px;margin:6px 0 0}
+.tick{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 0 0;border-top:1px solid var(--line);font-weight:500;min-height:48px;cursor:pointer}
+.tick input{width:24px;height:24px;accent-color:var(--violet);margin:0;flex:none}
+.post.finished .row,.post.finished .steps,.post.finished details{display:none}
+.post.finished{background:var(--soft)}
+.post.finished h2{margin-bottom:0}
+.empty{margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:18px;background:#fff}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+a{color:var(--violet)}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="top">
+  <div class="eyebrow"><i></i>Sheva Studio · TikTok</div>
+  <h1>TikTok <span class="accent">Queue</span></h1>
+  <p class="lede"><b>What's next on @sheva.studio.</b> Work down the buttons, then open TikTok. Times are Pacific.</p>
+  <div class="warn" id="warn" hidden><b>This browser can't save to Photos.</b>Copy this link and open it in Safari.<br><button type="button" class="copy" id="copylink">Copy page link</button></div>
+</div>
+<main id="list" aria-live="polite"><p class="empty" id="wait">Loading your next posts…</p></main>
+<footer>Every platform: <a href="posting-schedule.html">posting schedule</a>. Shorts: <a href="youtube-queue.html">YouTube queue</a>.</footer>
+</div>
+<script src="assets/posting-kit/save.js?v=1"></script>
+<script>
+(function(){
+  /* Reads posting-schedule.html, so this page is always in step with it. */
+  var list=document.getElementById('list'),KEY='sheva-tiktok-done';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+  function keep(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+  function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+  function copyBtn(title,sub,text){
+    var b=el('button','copy',title);b.type='button';b.appendChild(el('span','',sub));
+    b.addEventListener('click',function(){
+      function ok(){b.classList.add('done');b.firstChild.nodeValue='Copied';setTimeout(function(){b.classList.remove('done');b.firstChild.nodeValue=title},1800)}
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,function(){window.prompt('Copy this:',text)});
+      else window.prompt('Copy this:',text);
+    });
+    return b;
+  }
+  function li(n){var l=el('li');l.appendChild(n);return l}
+  function saveBtn(cls,title,src,sub){var b=el('button','btn savep '+cls,title);b.type='button';b.setAttribute('data-src',src);b.appendChild(el('span','',sub));return b}
+  function cap(a,name){
+    var hit=null;a.querySelectorAll('.cap').forEach(function(c){var l=c.querySelector('.lab');if(l&&l.textContent.trim()===name)hit=c.querySelector('.copy')});
+    return hit?hit.getAttribute('data-copy'):'';
+  }
+  if(window.ShevaSave&&!ShevaSave.canSave('video/mp4')&&matchMedia('(pointer:coarse)').matches){
+    document.getElementById('warn').hidden=false;
+    document.getElementById('copylink').addEventListener('click',function(){
+      var b=this,u=location.href.split('#')[0];
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){b.textContent='Copied'},function(){window.prompt('Copy this:',u)});
+      else window.prompt('Copy this:',u);
+    });
+  }
+  var today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(new Date()),done=load();
+  fetch('posting-schedule.html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    var d=new DOMParser().parseFromString(t,'text/html'),n=0;list.textContent='';
+    d.querySelectorAll('.day').forEach(function(day){
+      if(day.dataset.date<today)return;
+      day.querySelectorAll('article.post').forEach(function(a){
+        var caption=cap(a,'TikTok · Caption'),src=a.querySelector('.savep[data-src$=".mp4"]');
+        if(!caption||!src)return;
+        n++;
+        var mp4=src.getAttribute('data-src'),cov=a.querySelector('.dl a[href*="/covers/"]'),img=a.querySelector('.photo img'),pin=cap(a,'TikTok · Pinned Comment');
+        var note='';a.querySelectorAll('p.small').forEach(function(p){var x=p.textContent.trim();if(/^TikTok/.test(x))note=x});
+        note=note.replace(/^TikTok: Sheva posts this one from @sheva\.studio, same video, same day\.\s*/,'').replace(/^TikTok only\. Muse, skip this one:[^.]*\.\s*/,'').replace(/^TikTok: /,'').replace(/Upload the cover and pin the comment once it posts\.\s*/,'').trim();
+        var card=el('article','post');card.id=a.id.replace(/^d/,'t');
+        card.appendChild(el('div','when',day.querySelector('h2').textContent.trim()+' · '+a.querySelector('.when b').textContent.trim().replace(/ PT$/,'')));
+        card.appendChild(el('h2','',a.querySelector('h3').textContent));
+        var row=el('div','row');
+        if(img){var i=el('img');i.src=img.getAttribute('src');i.alt='';i.width=96;i.height=171;i.loading='lazy';row.appendChild(i)}
+        row.appendChild(el('p','note',note));card.appendChild(row);
+        var s=el('ol','steps');
+        s.appendChild(li(saveBtn('main','1. Save the video',mp4,'then tap Save Video')));
+        if(cov)s.appendChild(li(saveBtn('','2. Save the cover',cov.getAttribute('href'),'then tap Save Image')));
+        s.appendChild(li(copyBtn((cov?3:2)+'. Copy the caption','paste it in TikTok',caption)));
+        if(pin)s.appendChild(li(copyBtn((cov?4:3)+'. Copy the pinned comment','add it once the post is live',pin)));
+        card.appendChild(s);
+        var det=el('details');det.appendChild(el('summary','','Read the caption'));det.appendChild(el('p','read',caption));card.appendChild(det);
+        var lab=el('label','tick'),box=el('input');box.type='checkbox';box.checked=!!done[card.id];
+        function paint(){card.classList.toggle('finished',box.checked)}
+        box.addEventListener('change',function(){if(box.checked)done[card.id]=1;else delete done[card.id];keep(done);paint()});
+        lab.appendChild(box);lab.appendChild(el('span','','Scheduled on TikTok'));card.appendChild(lab);paint();
+        list.appendChild(card);
+      });
+    });
+    if(!n)list.appendChild(el('p','empty','Nothing is waiting for TikTok right now.'));
+    ShevaSave.scan(list);
+  }).catch(function(){
+    list.textContent='';var p=el('p','empty',"This didn't load. Pull down to refresh, or use the ");var l=el('a','','posting schedule');l.href='posting-schedule.html';p.appendChild(l);p.appendChild(document.createTextNode('.'));list.appendChild(p);
+  });
+})();
+</script>
+</body>
+</html>

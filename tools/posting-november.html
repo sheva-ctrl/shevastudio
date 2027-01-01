@@ -75,6 +75,10 @@ h3{font:700 19px/1.25 var(--display);letter-spacing:-.01em;margin:0 0 14px}
 footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font:400 12.5px/1.65 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s ease,box-shadow .15s ease}.btn:hover{transform:translateY(-2px)}}
 button.btn{border:0;font-family:inherit;text-align:left;cursor:pointer}button.btn.ghost{border:1px solid var(--line)}
+[hidden]{display:none!important}
+.dl.phone .savep{order:-1;color:#fff;background:var(--grad-full);border:0;box-shadow:0 6px 22px rgba(96,32,208,.28)}
+.dl .btn.ready{background:var(--ink);color:#fff;border-color:var(--ink)}
+.savehelp{margin:0;font-size:14.5px;font-weight:500;max-width:34ch}
 </style>
 </head>
 <body>
@@ -667,25 +671,6 @@ try{
   var a=document.querySelector('#jump a[href="#d'+today+'"]');if(a)a.classList.add('today');
 }catch(e){}
 </script>
-<script>
-document.querySelectorAll('.savep').forEach(function(b){
-  var file=null,busy=false,lab=b.firstChild.nodeValue,src=b.getAttribute('data-src');
-  function set(t){b.firstChild.nodeValue=t}
-  function open(){busy=false;set(lab);window.open(src,'_blank')}
-  function share(){return navigator.share({files:[file]})}
-  b.addEventListener('click',function(){
-    if(file){share().then(function(){set(lab)},function(e){if(e&&e.name!=='AbortError')open()});return}
-    if(busy)return;
-    if(!navigator.canShare||!window.File){open();return}
-    busy=true;set('Getting the video…');
-    fetch(src).then(function(r){return r.blob()}).then(function(bl){
-      var f=new File([bl],src.split('/').pop(),{type:'video/mp4'});
-      if(!navigator.canShare({files:[f]})){open();return}
-      file=f;busy=false;
-      share().then(function(){set(lab)},function(){set('Ready: tap again to save')});
-    },open);
-  });
-});
-</script>
+<script src="assets/posting-kit/save.js?v=1"></script>
 </body>
 </html>
